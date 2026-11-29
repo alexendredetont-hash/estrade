@@ -17,24 +17,24 @@
               Pas d'autres couleurs : la liste des cours est du texte, comme ChatGPT ou Claude.
    Typo     : la police du système (SF Pro, Segoe UI, Roboto sur Chromebook), comme une vraie application. */
 :root{
-  --bg:#fff;--canvas:#f5f5f7;--side:#f9f9f9;--sheet:#fff;--elev:#fff;
-  --ink:#1d1d1f;--muted:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--hover:rgba(0,0,0,.065);--active:rgba(0,0,0,.1);
-  --rec:#ff3b30;--rec-soft:#ffeceb;--ok:#34c759;--warn:#ff9f0a;--hl:#fff1a8;--hl-ink:#5c4a00;--pri:#1d1d1f;--on-pri:#fff;
-  --sheet-shadow:0 0 0 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05);
+  --bg:#fff;--canvas:#fff;--side:#f9f9f9;--sheet:#fff;--elev:#fff;
+  --ink:#0d0d0d;--muted:#5d5d5d;--faint:#8f8f8f;--line:#ececec;--hover:#ececec;--active:#e3e3e3;
+  --rec:#ff3b30;--rec-soft:#ffeceb;--ok:#34c759;--warn:#ff9f0a;--hl:#fff1a8;--hl-ink:#5c4a00;--pri:#0d0d0d;--on-pri:#fff;
+  --sheet-shadow:none;
   --menu-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.14);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light}
 :root[data-theme=dark]{
-  --bg:#121212;--canvas:#121212;--side:#000;--sheet:#181818;--elev:#282828;
-  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.1);--active:rgba(255,255,255,.15);
-  --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#fff;--on-pri:#000;
-  --sheet-shadow:0 0 0 1px rgba(255,255,255,.05);--menu-shadow:0 16px 40px rgba(0,0,0,.6);color-scheme:dark}
+  --bg:#191919;--canvas:#191919;--side:#1f1f1f;--sheet:#191919;--elev:#2a2a2a;
+  --ink:#ececec;--muted:#9b9b9b;--faint:#6b6b6b;--line:#2e2e2e;--hover:#292929;--active:#303030;
+  --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#ececec;--on-pri:#191919;
+  --sheet-shadow:none;--menu-shadow:0 0 0 1px #333,0 16px 40px rgba(0,0,0,.5);color-scheme:dark}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{
-  --bg:#121212;--canvas:#121212;--side:#000;--sheet:#181818;--elev:#282828;
-  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.1);--active:rgba(255,255,255,.15);
-  --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#fff;--on-pri:#000;
-  --sheet-shadow:0 0 0 1px rgba(255,255,255,.05);--menu-shadow:0 16px 40px rgba(0,0,0,.6);color-scheme:dark}}
+  --bg:#191919;--canvas:#191919;--side:#1f1f1f;--sheet:#191919;--elev:#2a2a2a;
+  --ink:#ececec;--muted:#9b9b9b;--faint:#6b6b6b;--line:#2e2e2e;--hover:#292929;--active:#303030;
+  --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#ececec;--on-pri:#191919;
+  --sheet-shadow:none;--menu-shadow:0 0 0 1px #333,0 16px 40px rgba(0,0,0,.5);color-scheme:dark}}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -62,7 +62,7 @@ svg{flex:none}
 .search input::placeholder{color:var(--muted)}
 .list{flex:1;overflow-y:auto;margin:8px -4px 0;padding:0 4px 8px}
 .grp{font-size:12.5px;font-weight:500;color:var(--muted);padding:18px 10px 6px}
-.item{display:flex;align-items:center;gap:10px;width:100%;height:36px;text-align:left;padding:0 10px;border-radius:10px;transition:background .15s}
+.item{display:flex;align-items:center;gap:10px;width:100%;height:36px;text-align:left;padding:0 10px;border-radius:8px;transition:background .12s}
 .item:hover{background:var(--hover)}
 .item[aria-current=true]{background:var(--active)}
 .item .txt{flex:1;display:flex;flex-direction:column}
@@ -84,8 +84,7 @@ svg{flex:none}
 .svc.ok i{background:var(--ink)}.svc.warn i{background:var(--warn)}.svc.err i{background:var(--rec)}
 .svc b{color:var(--ink);font-weight:500}
 .svc .txt{flex:1}
-.prog{height:3px;border-radius:3px;background:var(--hover);overflow:hidden;margin-top:5px}
-.prog>i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width .3s}
+.prog{display:none!important}
 .theme{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--hover)}
 .theme button{flex:1;height:28px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--muted)}
 .theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -117,7 +116,7 @@ svg{flex:none}
 .fmt .tb{height:32px;font-size:13.5px;padding:0 11px}
 .fmt .tb.sq{width:32px;padding:0}
 .fmt .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
-.sheet{position:relative;max-width:840px;margin:0 auto;background:var(--sheet);border-radius:10px;box-shadow:var(--sheet-shadow);padding:56px 72px 80px 120px;min-height:calc(100% - 8px)}
+.sheet{position:relative;max-width:840px;margin:0 auto;background:transparent;border-radius:0;box-shadow:none;padding:56px 72px 80px 120px;min-height:calc(100% - 8px)}
 .sheet.is-doc{padding:56px 96px 80px}
 .head{display:flex;gap:18px;align-items:center;margin:0 0 36px}
 .head .cover{display:none}
@@ -177,17 +176,14 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .doc li{margin:4px 0}
 .doc strong,.doc b{font-weight:650}
 .doc>:first-child{margin-top:0}
-.ai{margin:0 0 28px;font-size:14px;font-weight:500;color:var(--muted)}
-.ai-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.ai .bar{height:3px;border-radius:3px;background:var(--hover);overflow:hidden;position:relative}
-.ai .bar>i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:3px;transition:width .3s}
-.ai .bar.ind>i{width:30%!important;animation:slide 1.4s ease-in-out infinite}
-.ai small{display:block;margin-top:6px;font-size:12.5px;font-weight:400}
+.ai{margin:0 0 28px;font-size:15px;color:var(--muted);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ai small{font-size:13px;color:var(--faint)}
+.shimmer{background:linear-gradient(90deg,var(--muted) 0 35%,var(--ink) 50%,var(--muted) 65% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shim 2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.shimmer{animation:none;color:var(--muted)!important;background:none}}
 
 /* Lecteur */
 .dock{grid-area:dock;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:20px;height:88px;padding:0 16px;background:var(--bg);border-top:1px solid var(--line)}
-:root[data-theme=dark] .dock{background:#000;border-color:#000}
-@media (prefers-color-scheme:dark){:root[data-theme=auto] .dock{background:#000;border-color:#000}}
 .now{display:flex;align-items:center;gap:14px}
 .now .txt{display:flex;flex-direction:column}
 .now b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -547,12 +543,13 @@ const ASR_MODELS = {
   turbo: { id: 'onnx-community/whisper-large-v3-turbo', label: 'Très précis · Whisper Large v3 Turbo', size: '≈ 1,3 Go', note: 'Appareils puissants (téléphone récent haut de gamme, PC avec bonne carte graphique).', gpu: true }
 };
 const LLM_MODELS = {
+  nano:      { id: 'nano', label: 'Gemini Nano · intégrée à Chrome', by: 'Google', size: 'rien à télécharger dans le site', note: 'Le plus simple et le plus léger pour le site. Seulement sur Chromebook Plus et ordinateurs récents.' },
   qwen06:    { id: 'Qwen3-0.6B-q4f16_1-MLC', label: 'Qwen3 · 0,6B (ultra léger)', by: 'Alibaba · Apache 2.0', size: '≈ 350 Mo', note: 'Très léger et rapide, mais cours moins bien rédigés.' },
   qwen:      { id: 'Qwen3-1.7B-q4f16_1-MLC', label: 'Qwen3 · 1,7B', by: 'Alibaba · Apache 2.0', size: '≈ 1 Go', note: 'Recommandé : bon compromis poids / qualité.' },
   ministral: { id: 'Ministral-3-3B-Instruct-2512-BF16-q4f16_1-MLC', label: 'Ministral 3 · 3B', by: 'Mistral AI (France) · Apache 2.0', size: '≈ 2 Go', note: 'Meilleur français, plus lourd.' },
   mistral7:  { id: 'Mistral-7B-Instruct-v0.3-q4f16_1-MLC', label: 'Mistral 7B', by: 'Mistral AI · Apache 2.0', size: '≈ 4 Go', note: 'Meilleur résultat, il faut une machine puissante.' }
 };
-let CFG = { asr: 'auto', llm: 'qwen', pre: true, ...lsGet(LS_CFG, {}) };
+let CFG = { asr: 'auto', llm: 'auto', pre: true, ...lsGet(LS_CFG, {}) };
 const asrKey = () => {
   const k = CFG.asr;
   if (k === 'chrome') return HAS_WS ? 'chrome' : 'base';
@@ -561,8 +558,21 @@ const asrKey = () => {
 };
 const whKey = () => { const k = asrKey(); return k === 'chrome' ? (CFG.wh && ASR_MODELS[CFG.wh] ? CFG.wh : 'base') : k; };
 const useWS = () => asrKey() === 'chrome';
-const llmId = () => { const id = (LLM_MODELS[CFG.llm] || LLM_MODELS.qwen).id; return S.f16 ? id : id.replace('q4f16_1', 'q4f32_1'); };
-const llmLabel = () => (LLM_MODELS[CFG.llm] || LLM_MODELS.qwen).label;
+const NANO = { st: 'unavailable' };   // available | downloadable | downloading | unavailable
+const NANO_OPTS = { expectedInputs: [{ type: 'text', languages: ['fr'] }], expectedOutputs: [{ type: 'text', languages: ['fr'] }] };
+async function detectNano() {
+  try { if ('LanguageModel' in self) NANO.st = await LanguageModel.availability(NANO_OPTS); } catch (e) { NANO.st = 'unavailable'; }
+  if (MOCK && /nano/.test(location.search)) NANO.st = 'available';
+}
+const llmKey = () => {
+  const k = CFG.llm, nano = NANO.st !== 'unavailable';
+  if (k === 'nano') return nano ? 'nano' : 'qwen';
+  if (k && k !== 'auto' && LLM_MODELS[k]) return k;
+  return NANO.st === 'available' || (nano && !S.gpu) ? 'nano' : 'qwen';
+};
+const canFormat = () => S.gpu || llmKey() === 'nano';
+const llmId = () => { const id = LLM_MODELS[llmKey()].id; return id === 'nano' || S.f16 ? id : id.replace('q4f16_1', 'q4f32_1'); };
+const llmLabel = () => LLM_MODELS[llmKey()].label;
 async function detectGPU() {
   try { const ad = navigator.gpu && await navigator.gpu.requestAdapter(); S.gpu = !!ad; S.f16 = !!(ad && ad.features.has('shader-f16')); }
   catch (e) { S.gpu = false; }
@@ -571,13 +581,14 @@ function renderSettings() {
   const ak = asrKey();
   $('preChk').checked = !!CFG.pre;
   $('optA').innerHTML = Object.entries(ASR_MODELS).filter(([k]) => k !== 'chrome' || HAS_WS).map(([k, m]) => `<label class="opt ${m.gpu && !S.gpu ? 'off' : ''}"><input type="radio" name="asr" value="${k}" ${k === ak ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.size)} · ${esc(m.note)}${m.gpu && !S.gpu ? ' Indisponible sans WebGPU.' : ''}</span></span></label>`).join('');
-  $('optL').innerHTML = Object.entries(LLM_MODELS).map(([k, m]) => `<label class="opt ${!S.gpu ? 'off' : ''}"><input type="radio" name="llm" value="${k}" ${k === CFG.llm ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.by)} · ${esc(m.size)} · ${esc(m.note)}</span></span></label>`).join('');
-  $('envInfo').textContent = (S.gpu ? 'WebGPU disponible : les IA utilisent la carte graphique de cet appareil.' : 'WebGPU indisponible dans ce navigateur : la transcription fonctionne (plus lentement) mais pas la mise en forme. Utilisez Chrome à jour.') + (S.quota ? ' Espace disponible pour le site : ' + S.quota + '.' : '');
+  const lk = llmKey();
+  $('optL').innerHTML = Object.entries(LLM_MODELS).filter(([k]) => k !== 'nano' || NANO.st !== 'unavailable').map(([k, m]) => `<label class="opt ${k !== 'nano' && !S.gpu ? 'off' : ''}"><input type="radio" name="llm" value="${k}" ${k === lk ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.by)} · ${esc(m.size)} · ${esc(m.note)}</span></span></label>`).join('');
+  $('envInfo').textContent = (NANO.st !== 'unavailable' ? 'Gemini Nano est disponible dans ce Chrome. ' : '') + (S.gpu ? 'WebGPU disponible : les IA utilisent la carte graphique de cet appareil.' : 'WebGPU indisponible dans ce navigateur : la transcription fonctionne (plus lentement) mais pas la mise en forme. Utilisez Chrome à jour.') + (S.quota ? ' Espace disponible pour le site : ' + S.quota + '.' : '');
 }
 $('settings').addEventListener('change', e => {
   if (e.target.name === 'asr') { CFG.asr = e.target.value; if (CFG.asr !== 'chrome') CFG.wh = CFG.asr; lsSet(LS_CFG, CFG); if (!recording()) ASR.dispose(); refreshAI(); checkCache(); }
   if (e.target.id === 'preChk') { CFG.pre = e.target.checked; lsSet(LS_CFG, CFG); }
-  if (e.target.name === 'llm') { CFG.llm = e.target.value; lsSet(LS_CFG, CFG); refreshAI(); }
+  if (e.target.name === 'llm') { CFG.llm = e.target.value; lsSet(LS_CFG, CFG); LLM.unload(); checkCache(); }
 });
 $('setBtn').onclick = async () => { renderSettings(); $('settings').hidden = false;
   try { const e = await navigator.storage.estimate(); S.quota = Math.round((e.quota - e.usage) / 1e9) + ' Go'; renderSettings(); } catch (err) {} };
@@ -588,7 +599,7 @@ $('settings').addEventListener('click', e => { if (e.target.id === 'settings') $
 const AI = { asr: { state: 'unknown', p: 0 }, llm: { state: 'unknown', p: 0 } };
 function svc(id, cls, text, p) {
   const el = $(id); el.className = 'svc ' + cls; el.querySelector('span').textContent = text;
-  const pr = el.querySelector('.prog'); pr.hidden = p == null; if (p != null) pr.firstChild.style.width = Math.round(p * 100) + '%';
+  el.querySelector('span').classList.toggle('shimmer', p != null || cls === 'warn');
 }
 async function refreshAI() {
   const am = ASR_MODELS[whKey()];
@@ -598,8 +609,9 @@ async function refreshAI() {
   else if (a.state === 'ready') svc('svcA', 'ok', `${am.label.split(' · ')[1]} · prête`);
   else if (a.state === 'fail') svc('svcA', 'err', 'Échec du chargement · ' + (a.msg || ''));
   else svc('svcA', a.cached ? 'ok' : '', `${am.label.split(' · ')[1]} · ${a.cached ? 'téléchargée' : 'à télécharger (' + am.size + ')'}`);
-  const l = AI.llm, lm = LLM_MODELS[CFG.llm] || LLM_MODELS.qwen;
-  if (!S.gpu) svc('svcL', 'err', 'Il faut WebGPU (Chrome à jour)');
+  const l = AI.llm, lm = LLM_MODELS[llmKey()];
+  if (!canFormat()) svc('svcL', 'err', 'Indisponible dans ce navigateur (Chrome à jour requis)');
+  else if (lm.id === 'nano' && l.state !== 'loading' && l.state !== 'fail') svc('svcL', l.cached || l.state === 'ready' ? 'ok' : '', `Gemini Nano · ${l.cached || l.state === 'ready' ? 'prête' : 'Chrome la téléchargera au premier cours'}`);
   else if (l.state === 'loading') svc('svcL', 'warn', `Chargement de ${lm.label}… ${pct(l.p)}`, l.p);
   else if (l.state === 'ready') svc('svcL', 'ok', `${lm.label} · prête`);
   else if (l.state === 'fail') svc('svcL', 'err', 'Échec · ' + (l.msg || ''));
@@ -612,6 +624,7 @@ async function checkCache() {
     AI.asr.cached = keys.some(k => k.url.includes(id) && /encoder/.test(k.url));
   } catch (e) {}
   try {
+    if (llmId() === 'nano') { AI.llm.cached = NANO.st === 'available'; throw 0; }
     const id = llmId(), ok = lsGet(LS_LLMOK, []).includes(id);
     let hit = false;
     if (!ok && 'caches' in window && (await caches.keys()).includes('webllm/model')) hit = (await (await caches.open('webllm/model')).keys()).some(k => k.url.includes('/' + id + '/'));
@@ -668,6 +681,10 @@ const LLM = {
     AI.llm.state = 'loading'; AI.llm.p = 0; refreshAI();
     try {
       if (MOCK) { this.engine = mockLLM(); }
+      else if (id === 'nano') {
+        this.base = await LanguageModel.create({ ...NANO_OPTS, monitor: m => m.addEventListener('downloadprogress', e => { AI.llm.p = e.loaded || 0; refreshAI(); if (S.ai) drawAiHead(); }) });
+        this.engine = { nano: true }; NANO.st = 'available';
+      }
       else {
         const w = await webllm();
         this.worker = new Worker(workerURL('llm'), { type: 'module' });
@@ -683,10 +700,16 @@ const LLM = {
   async unload(keepState) {
     if (this.engine && this.engine.unload) { try { await this.engine.unload(); } catch (e) {} }
     if (this.worker) this.worker.terminate();
-    this.engine = this.worker = this.model = null;
+    if (this.base) { try { this.base.destroy(); } catch (e) {} }
+    this.engine = this.worker = this.model = this.base = null;
     if (!keepState && AI.llm.state === 'ready') { AI.llm.state = 'idle'; refreshAI(); }
   },
   async run(content, onText, max_tokens) {
+    if (this.base) {
+      const s = await this.base.clone(); let t = '';
+      try { for await (const ch of s.promptStreaming(content)) { t += ch; onText(t); } } finally { try { s.destroy(); } catch (e) {} }
+      return t.trim();
+    }
     const stream = await this.engine.chat.completions.create({ messages: [{ role: 'user', content }], stream: true, temperature: 0.2, max_tokens, extra_body: { enable_thinking: false } });
     let t = '';
     for await (const ch of stream) { t += (ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content) || ''; onText(t.replace(/<think>[\s\S]*?(<\/think>|$)/g, '')); }
@@ -697,7 +720,7 @@ async function prepareAll() {
   $('prepBtn').disabled = true;
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
   if (!useWS()) { try { await ASR.load(); toast('Whisper est prêt.'); } catch (e) { toast('Whisper n’a pas pu se télécharger : ' + e.message, 7000); } if (!recording()) ASR.dispose(); }
-  if (S.gpu) { try { await LLM.load(); await LLM.unload(); toast(useWS() ? 'L’IA de mise en forme est prête.' : 'Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
+  if (canFormat()) { try { await LLM.load(); await LLM.unload(); toast(useWS() ? 'L’IA de mise en forme est prête.' : 'Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
   $('prepBtn').disabled = false; checkCache();
 }
 $('prepBtn').onclick = prepareAll;
@@ -802,7 +825,7 @@ function renderMain() {
   $('when').textContent = longDate(c.createdAt) + (c.dur ? ' · ' + mins(c.dur) : '');
   paintCover($('cover'), c);
   $('sheet').classList.toggle('is-doc', S.tab === 'c'); $('tabT').setAttribute('aria-selected', S.tab === 't'); $('tabC').setAttribute('aria-selected', S.tab === 'c');
-  const ready = AI.asr.cached && (AI.llm.cached || !S.gpu);
+  const ready = (useWS() || AI.asr.cached) && (AI.llm.cached || !canFormat());
   $('banner').innerHTML = c.demo ? `<div class="banner"><span><b>Exemple.</b> Vos cours apparaîtront à sa place. ${ready ? '' : 'Pensez à télécharger les IA une fois, chez vous, avant le premier cours.'}</span><span class="row">${ready ? '' : '<button class="btn sm" data-act="prep">Télécharger les IA</button>'}<button class="btn sm pri" data-act="new">Créer mon premier cours</button></span></div>` : '';
   $('mDel').hidden = $('mRegen').hidden = !!c.demo;
   renderBody(); drawDock();
@@ -922,7 +945,7 @@ const Pre = { busy: null };
 function preKey(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + t.length; }
 async function preformat() {
   const c = S.rec;
-  if (Pre.busy || !c || !CFG.pre || S.eng !== 'chrome' || !S.gpu || S.ai || document.hidden) return;
+  if (Pre.busy || !c || !CFG.pre || S.eng !== 'chrome' || !canFormat() || S.ai || document.hidden) return;
   if (!(recording() || c.status === 'paused') || !(AI.llm.cached || AI.llm.state === 'ready')) return;
   const parts = chunks(c); if (parts.length < 2) return;
   c.pre = c.pre || {};
@@ -1093,31 +1116,33 @@ function drawStream() { const el = $('stream'); if (el && S.ai) el.innerHTML = m
 function drawAiHead() {
   const el = $('aiHead'); if (!el || !S.ai) return;
   const loading = AI.llm.state === 'loading';
-  el.innerHTML = `<div class="ai-row"><svg width="18" height="18"><use href="#i-spark"/></svg>${esc(S.ai.phase)}</div><div class="bar ${loading ? '' : 'ind'}"><i style="width:${loading ? Math.round(AI.llm.p * 100) : 30}%"></i></div>${loading ? `<small>${pct(AI.llm.p)} · la première fois, le modèle se télécharge ; ensuite il se charge en quelques secondes.</small>` : ''}`;
+  el.innerHTML = loading
+    ? `<span class="shimmer">Préparation de l’IA</span><small>${AI.llm.p > 0 && AI.llm.p < 1 ? pct(AI.llm.p) : ''}</small>`
+    : `<span class="shimmer">${esc(S.ai.phase)}</span>`;
 }
 function setPhase(t) { if (S.ai) { S.ai.phase = t; drawAiHead(); } }
 async function generate(c) {
   if (S.ai) { toast('Une mise en forme est déjà en cours.'); return; }
   if (recording()) { toast('Terminez d’abord l’enregistrement.'); return; }
-  if (!S.gpu && !MOCK) { toast('La mise en forme a besoin de WebGPU, disponible dans Chrome à jour. Vous pouvez écrire le cours vous-même.', 8000); return; }
+  if (!canFormat() && !MOCK) { toast('La mise en forme n’est pas disponible dans ce navigateur. Utilisez Chrome à jour, ou écrivez le cours vous-même.', 8000); return; }
   ASR.dispose();                   // libère la mémoire pour l'IA de mise en forme
-  S.ai = { id: c.id, text: '', phase: LLM.engine ? 'Préparation…' : `Chargement de ${llmLabel()}…` };
+  S.ai = { id: c.id, text: '', phase: 'Rédaction du cours' };
   if (S.cur === c) { S.tab = 'c'; renderMain(); }
   drawDock();
   try {
-    if (Pre.busy) { setPhase('Fin de la rédaction en cours…'); await Pre.busy; }
+    if (Pre.busy) { setPhase('Rédaction du cours'); await Pre.busy; }
     await LLM.load();
     const parts = chunks(c), traces = [], removed = [];
     const show = extra => { S.ai.text = '## Trace écrite\n' + traces.join('\n\n') + (extra ? '\n\n' + extra : ''); if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (S.cur && S.cur.id === c.id && S.tab === 'c') drawStream(); }); };
     for (let i = 0; i < parts.length; i++) {
       const hit = c.pre && c.pre[preKey(parts[i])];
       if (hit) { if (hit.body) traces.push(hit.body); removed.push(...(hit.removed || [])); show(''); continue; }
-      setPhase(parts.length > 1 ? `Rédaction de la trace écrite · partie ${i + 1} sur ${parts.length}` : 'Rédaction de la trace écrite');
+      setPhase(parts.length > 1 ? `Rédaction du cours · ${i + 1}/${parts.length}` : 'Rédaction du cours');
       const prev = traces.length ? traces[traces.length - 1].slice(-280).replace(/\s+/g, ' ') : '';
       const t = await LLM.run(partPrompt(c, parts[i], i, parts.length, prev), x => show(splitPart(x).body), 1300);
       const r = splitPart(t); if (r.body) traces.push(r.body); removed.push(...r.removed); show('');
     }
-    setPhase('Résumé, notions clés et questions de révision');
+    setPhase('Résumé et questions de révision');
     let trace = traces.join('\n\n');
     if (trace.length > 6000) trace = trace.slice(0, 3000) + '\n[…]\n' + trace.slice(-3000);
     const fin = await LLM.run(finalPrompt(c, trace), x => show(x.replace(/^\s*#\s.*$/m, '')), 900);
@@ -1147,14 +1172,14 @@ function drawDock() {
   const target = busy && S.rec ? S.rec : S.cur;
   paintCover($('dCover'), target);
   $('dTitle').textContent = target.title;
-  const sub = $('dSub'); sub.className = '';
-  if (S.dState === 'starting') sub.textContent = 'Ouverture du micro…';
+  const sub = $('dSub'); sub.className = S.ai || S.dState === 'starting' || S.dState === 'finishing' ? 'shimmer' : '';
+  if (S.dState === 'starting') sub.textContent = 'Ouverture du micro';
   else if (S.dState === 'listening') {
     sub.className = 'live';
     sub.textContent = S.eng === 'chrome' ? (WS.offline ? 'Connexion perdue · reprise automatique dès le retour d’Internet' : 'En direct · Espace pour mettre en pause') : AI.asr.state === 'loading' ? `Enregistre · Whisper se télécharge ${pct(AI.asr.p)}` : AI.asr.state === 'ready' ? 'En direct · Espace pour mettre en pause' : 'Enregistre · préparation de Whisper…';
   }
-  else if (S.dState === 'finishing') sub.textContent = 'Transcription des derniers mots…';
-  else if (S.ai) sub.textContent = 'Mise en forme en cours…';
+  else if (S.dState === 'finishing') sub.textContent = 'Derniers mots';
+  else if (S.ai) sub.textContent = 'Rédaction du cours';
   else if (target.demo) sub.textContent = 'Exemple · Espace pour créer un cours';
   else if (target.status === 'paused') { const p = [...target.paras].reverse().find(x => x.k === 'p'); sub.textContent = 'En pause' + (p && p.r && p.r !== 'mise en pause' ? ' · ' + p.r : '') + ' · Espace pour reprendre'; }
   else sub.textContent = [target.subject, target.klass].filter(Boolean).join(' · ') || (target.status === 'done' ? 'Cours terminé' : 'Prêt à enregistrer');
@@ -1361,7 +1386,7 @@ function mockLLM() {
     c.status = 'paused'; touch(c, false);
   }
   select(firstCourse() || DEMO);
-  await detectGPU(); if (MOCK) S.gpu = true;
+  await Promise.all([detectGPU(), detectNano()]); if (MOCK) S.gpu = true;
   refreshAI(); checkCache().then(() => { if (S.cur.demo) renderMain(); });
 })();
 })();
