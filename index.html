@@ -207,7 +207,12 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .rec[aria-pressed=true] .i-pause{display:block}
 .rec[aria-pressed=true]::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rec);opacity:.35;animation:ring 2.2s ease-in-out infinite}
 .wave{display:flex;align-items:center;gap:8px;width:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bars{flex:1;display:block;width:100%;height:16px}
+.vu{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;height:18px;overflow:hidden;contain:strict}
+.vu i{flex:none;width:3px;height:18px;border-radius:2px;background:var(--line);transform:scaleY(.18);transition:transform .3s ease;will-change:transform}
+.on .vu i{background:var(--ink)}
+.on.speaking .vu i{animation:vu var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes vu{from{transform:scaleY(.18)}to{transform:scaleY(var(--h))}}
+@media (prefers-reduced-motion:reduce){.on.speaking .vu i{animation:none;transform:scaleY(.5)}}
 .right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--pri);color:var(--on-pri);padding:11px 18px;border-radius:12px;font-size:14px;max-width:min(560px,calc(100% - 32px));transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -382,7 +387,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
         </button>
         <button class="ctl" id="endBtn" title="Terminer le cours et lancer la mise en forme" aria-label="Terminer le cours" disabled><svg width="20" height="20"><use href="#i-stop"/></svg></button>
       </div>
-      <div class="wave"><span id="clock">0:00</span><canvas class="bars" id="bars" aria-hidden="true"></canvas><span id="lag"></span></div>
+      <div class="wave"><span id="clock">0:00</span><span class="vu" id="vu" aria-hidden="true"></span><span id="lag"></span></div>
     </div>
     <div class="right"><button class="btn pri" id="endBtn2" disabled>Terminer le cours</button></div>
   </footer>
@@ -399,11 +404,12 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 <div class="modal" id="settings" hidden>
   <div class="card wide" role="dialog" aria-modal="true" aria-labelledby="sTitle">
     <h2 id="sTitle">IA sur cet appareil</h2>
-    <p>Les modèles se téléchargent une seule fois dans ce navigateur, puis tout fonctionne sans Internet. Votre voix ne quitte jamais cet appareil.</p>
-    <h3>Transcription en direct · Whisper (licence MIT)</h3>
+    <p>La transcription instantanée utilise la reconnaissance vocale de Chrome (en ligne). Les autres IA se téléchargent une seule fois dans ce navigateur, puis fonctionnent sans Internet.</p>
+    <h3>Transcription en direct</h3>
     <div id="optA"></div>
     <h3>Mise en forme du cours</h3>
     <div id="optL"></div>
+    <label class="opt"><input type="checkbox" id="preChk"><span><b>Préparer la mise en forme pendant le cours</b><span>Avec la transcription instantanée, l’IA rédige déjà les premières parties pendant que vous parlez : à la fin, le cours est prêt beaucoup plus vite.</span></span></label>
     <div class="env" id="envInfo"></div>
     <h3>Espace</h3>
     <div class="row"><button class="btn sm" id="freeBtn">Supprimer les IA non utilisées</button></div>
@@ -460,7 +466,7 @@ function valid(r) {
     doc: String(r.doc || ''), removed: Array.isArray(r.removed) ? r.removed.map(String).slice(0, 20) : [] };
 }
 const pack = c => ({ id: c.id, title: c.title, titleAuto: c.titleAuto, subject: c.subject, klass: c.klass, createdAt: c.createdAt,
-  updatedAt: c.updatedAt, status: c.status, dur: c.dur, paras: c.paras, doc: c.doc, removed: c.removed });
+  updatedAt: c.updatedAt, status: c.status, dur: c.dur, paras: c.paras, doc: c.doc, removed: c.removed, pre: c.pre });
 const OK_TAGS = new Set(['H1','H2','H3','P','UL','OL','LI','STRONG','EM','B','I','U','BR','BLOCKQUOTE']);
 function clean(html) {
   const t = document.createElement('template'); t.innerHTML = String(html || '');
@@ -533,8 +539,10 @@ function setSave(s) { $('save').textContent = { pending: 'Modifications…', ok:
 const firstCourse = () => S.courses.filter(c => !isEmpty(c)).sort((a, b) => b.updatedAt - a.updatedAt)[0];
 
 /* ---------- Réglages des IA ---------- */
+const HAS_WS = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 const ASR_MODELS = {
-  base:  { id: 'onnx-community/whisper-base',  label: 'Rapide · Whisper Base',  size: '≈ 150 Mo', note: 'Recommandé par défaut : léger et rapide.' },
+  chrome: { id: 'chrome', label: 'Instantané · reconnaissance vocale de Chrome', size: 'rien à télécharger', note: 'Recommandé : le texte s’écrit pendant que vous parlez et le Chromebook reste fluide. Il faut Internet ; le son passe par les serveurs de Google.' },
+  base:  { id: 'onnx-community/whisper-base',  label: 'Hors ligne · Whisper Base',  size: '≈ 150 Mo', note: 'Libre (MIT), fonctionne sans Internet, mais plus lent et plus lourd pour le Chromebook.' },
   small: { id: 'onnx-community/whisper-small', label: 'Précis · Whisper Small', size: '≈ 450 Mo', note: 'Plus précis, 3 fois plus lourd (WebGPU requis).', gpu: true },
   turbo: { id: 'onnx-community/whisper-large-v3-turbo', label: 'Très précis · Whisper Large v3 Turbo', size: '≈ 1,3 Go', note: 'Appareils puissants (téléphone récent haut de gamme, PC avec bonne carte graphique).', gpu: true }
 };
@@ -544,8 +552,15 @@ const LLM_MODELS = {
   ministral: { id: 'Ministral-3-3B-Instruct-2512-BF16-q4f16_1-MLC', label: 'Ministral 3 · 3B', by: 'Mistral AI (France) · Apache 2.0', size: '≈ 2 Go', note: 'Meilleur français, plus lourd.' },
   mistral7:  { id: 'Mistral-7B-Instruct-v0.3-q4f16_1-MLC', label: 'Mistral 7B', by: 'Mistral AI · Apache 2.0', size: '≈ 4 Go', note: 'Meilleur résultat, il faut une machine puissante.' }
 };
-let CFG = { asr: 'auto', llm: 'qwen', ...lsGet(LS_CFG, {}) };
-const asrKey = () => CFG.asr !== 'auto' && ASR_MODELS[CFG.asr] && (!ASR_MODELS[CFG.asr].gpu || S.gpu) ? CFG.asr : 'base';
+let CFG = { asr: 'auto', llm: 'qwen', pre: true, ...lsGet(LS_CFG, {}) };
+const asrKey = () => {
+  const k = CFG.asr;
+  if (k === 'chrome') return HAS_WS ? 'chrome' : 'base';
+  if (k !== 'auto' && ASR_MODELS[k] && (!ASR_MODELS[k].gpu || S.gpu)) return k;
+  return HAS_WS ? 'chrome' : 'base';
+};
+const whKey = () => { const k = asrKey(); return k === 'chrome' ? (CFG.wh && ASR_MODELS[CFG.wh] ? CFG.wh : 'base') : k; };
+const useWS = () => asrKey() === 'chrome';
 const llmId = () => { const id = (LLM_MODELS[CFG.llm] || LLM_MODELS.qwen).id; return S.f16 ? id : id.replace('q4f16_1', 'q4f32_1'); };
 const llmLabel = () => (LLM_MODELS[CFG.llm] || LLM_MODELS.qwen).label;
 async function detectGPU() {
@@ -554,12 +569,14 @@ async function detectGPU() {
 }
 function renderSettings() {
   const ak = asrKey();
-  $('optA').innerHTML = Object.entries(ASR_MODELS).map(([k, m]) => `<label class="opt ${m.gpu && !S.gpu ? 'off' : ''}"><input type="radio" name="asr" value="${k}" ${k === ak ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.size)} · ${esc(m.note)}${m.gpu && !S.gpu ? ' Indisponible sans WebGPU.' : ''}</span></span></label>`).join('');
+  $('preChk').checked = !!CFG.pre;
+  $('optA').innerHTML = Object.entries(ASR_MODELS).filter(([k]) => k !== 'chrome' || HAS_WS).map(([k, m]) => `<label class="opt ${m.gpu && !S.gpu ? 'off' : ''}"><input type="radio" name="asr" value="${k}" ${k === ak ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.size)} · ${esc(m.note)}${m.gpu && !S.gpu ? ' Indisponible sans WebGPU.' : ''}</span></span></label>`).join('');
   $('optL').innerHTML = Object.entries(LLM_MODELS).map(([k, m]) => `<label class="opt ${!S.gpu ? 'off' : ''}"><input type="radio" name="llm" value="${k}" ${k === CFG.llm ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.by)} · ${esc(m.size)} · ${esc(m.note)}</span></span></label>`).join('');
   $('envInfo').textContent = (S.gpu ? 'WebGPU disponible : les IA utilisent la carte graphique de cet appareil.' : 'WebGPU indisponible dans ce navigateur : la transcription fonctionne (plus lentement) mais pas la mise en forme. Utilisez Chrome à jour.') + (S.quota ? ' Espace disponible pour le site : ' + S.quota + '.' : '');
 }
 $('settings').addEventListener('change', e => {
-  if (e.target.name === 'asr') { CFG.asr = e.target.value; lsSet(LS_CFG, CFG); if (!recording()) ASR.dispose(); refreshAI(); }
+  if (e.target.name === 'asr') { CFG.asr = e.target.value; if (CFG.asr !== 'chrome') CFG.wh = CFG.asr; lsSet(LS_CFG, CFG); if (!recording()) ASR.dispose(); refreshAI(); checkCache(); }
+  if (e.target.id === 'preChk') { CFG.pre = e.target.checked; lsSet(LS_CFG, CFG); }
   if (e.target.name === 'llm') { CFG.llm = e.target.value; lsSet(LS_CFG, CFG); refreshAI(); }
 });
 $('setBtn').onclick = async () => { renderSettings(); $('settings').hidden = false;
@@ -574,9 +591,10 @@ function svc(id, cls, text, p) {
   const pr = el.querySelector('.prog'); pr.hidden = p == null; if (p != null) pr.firstChild.style.width = Math.round(p * 100) + '%';
 }
 async function refreshAI() {
-  const am = ASR_MODELS[asrKey()];
+  const am = ASR_MODELS[whKey()];
   const a = AI.asr;
-  if (a.state === 'loading') svc('svcA', 'warn', `Téléchargement de ${am.label.split(' · ')[1]}… ${pct(a.p)}`, a.p);
+  if (useWS() && a.state !== 'loading') svc('svcA', 'ok', WS.offline ? 'Instantanée · connexion perdue' : 'Instantanée · Chrome, en ligne');
+  else if (a.state === 'loading') svc('svcA', 'warn', `Téléchargement de ${am.label.split(' · ')[1]}… ${pct(a.p)}`, a.p);
   else if (a.state === 'ready') svc('svcA', 'ok', `${am.label.split(' · ')[1]} · prête`);
   else if (a.state === 'fail') svc('svcA', 'err', 'Échec du chargement · ' + (a.msg || ''));
   else svc('svcA', a.cached ? 'ok' : '', `${am.label.split(' · ')[1]} · ${a.cached ? 'téléchargée' : 'à télécharger (' + am.size + ')'}`);
@@ -589,7 +607,7 @@ async function refreshAI() {
 }
 async function checkCache() {
   try {
-    const id = ASR_MODELS[asrKey()].id;
+    const id = ASR_MODELS[whKey()].id;
     const keys = await (await caches.open('transformers-cache')).keys();
     AI.asr.cached = keys.some(k => k.url.includes(id) && /encoder/.test(k.url));
   } catch (e) {}
@@ -609,7 +627,7 @@ const ASR = {
   w: null, ready: null, flushDone: null,
   load() {
     if (this.ready) return this.ready;
-    const key = asrKey(), m = ASR_MODELS[key];
+    const key = whKey(), m = ASR_MODELS[key];
     AI.asr.state = 'loading'; AI.asr.p = 0; refreshAI();
     this.ready = new Promise((ok, ko) => { this._ok = ok; this._ko = ko; });
     this.ready.catch(() => {});
@@ -678,9 +696,8 @@ const LLM = {
 async function prepareAll() {
   $('prepBtn').disabled = true;
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
-  try { await ASR.load(); toast('Whisper est prêt.'); } catch (e) { toast('Whisper n’a pas pu se télécharger : ' + e.message, 7000); }
-  if (!recording()) ASR.dispose();
-  if (S.gpu) { try { await LLM.load(); await LLM.unload(); toast('Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
+  if (!useWS()) { try { await ASR.load(); toast('Whisper est prêt.'); } catch (e) { toast('Whisper n’a pas pu se télécharger : ' + e.message, 7000); } if (!recording()) ASR.dispose(); }
+  if (S.gpu) { try { await LLM.load(); await LLM.unload(); toast(useWS() ? 'L’IA de mise en forme est prête.' : 'Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
   $('prepBtn').disabled = false; checkCache();
 }
 $('prepBtn').onclick = prepareAll;
@@ -688,7 +705,7 @@ $('freeBtn').onclick = async () => {
   try {
     const w = await webllm(), keep = llmId();
     for (const m of Object.values(LLM_MODELS)) for (const id of [m.id, m.id.replace('q4f16_1', 'q4f32_1')]) if (id !== keep) { try { await w.deleteModelAllInfoInCache(id); } catch (e) {} }
-    try { for (const k of await caches.keys()) { if (/whisper|transformers/i.test(k)) { const c = await caches.open(k), ks = await c.keys(), cur = ASR_MODELS[asrKey()].id; for (const r of ks) if (!r.url.includes(cur)) await c.delete(r); } } } catch (e) {}
+    try { for (const k of await caches.keys()) { if (/whisper|transformers/i.test(k)) { const c = await caches.open(k), ks = await c.keys(), cur = ASR_MODELS[whKey()].id; for (const r of ks) if (!r.url.includes(cur)) await c.delete(r); } } } catch (e) {}
     lsSet(LS_LLMOK, lsGet(LS_LLMOK, []).filter(x => x === keep)); toast('Espace libéré. Vos cours n’ont pas été touchés.');
   } catch (e) { toast('Impossible de libérer l’espace maintenant.'); }
 };
@@ -793,7 +810,7 @@ function renderMain() {
 function select(c, tab) {
   S.cur = c; S.tab = tab || (c.doc && c.status === 'done' ? 'c' : 't');
   renderList(); renderMain(); closeSide();
-  if (!c.demo && c.status !== 'done' && AI.asr.cached && !S.ai) (window.requestIdleCallback || setTimeout)(() => { if (!S.ai) ASR.load().catch(() => {}); }, { timeout: 4000 });
+  if (!useWS() && !c.demo && c.status !== 'done' && AI.asr.cached && !S.ai) (window.requestIdleCallback || setTimeout)(() => { if (!S.ai) ASR.load().catch(() => {}); }, { timeout: 4000 });
   $('canvas').scrollTop = S.tab === 't' ? $('canvas').scrollHeight : 0;
 }
 function newCourse(open = true) {
@@ -843,6 +860,88 @@ function appendFinal(text) {
   if (c.paras.filter(p => p.k === 's').length === 1) renderList();
 }
 
+/* ---------- Transcription instantanée : reconnaissance vocale intégrée à Chrome ---------- */
+const WS = {
+  r: null, on: false, offline: false, endWait: null,
+  start() {
+    return new Promise((ok, ko) => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = MOCK ? mockWS() : new SR();
+      let opened = false;
+      const open = () => { if (!opened) { opened = true; ok(); } };
+      const refuse = code => { if (!opened) { opened = true; this.on = false; ko({ code }); } };
+      r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+      r.onaudiostart = open;
+      r.onspeechstart = () => pulse(1500);
+      r.onresult = e => {
+        if (this.offline) { this.offline = false; if (S.rec) addMark(S.rec, { k: 'r', t: Date.now() }); refreshAI(); drawDock(); toast('Connexion revenue : la transcription reprend.'); }
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const res = e.results[i], t = res[0].transcript;
+          if (res.isFinal) appendFinal(t); else interim += t;
+        }
+        if (interim !== S.partial) { S.partial = interim; drawLive(); }
+        pulse();
+      };
+      r.onerror = e => {
+        const er = e.error;
+        if (er === 'not-allowed' || er === 'service-not-allowed') { refuse('denied'); if (opened && recording()) stopRec('pause', 'micro refusé'); }
+        else if (er === 'audio-capture') { refuse('nomic'); if (opened && recording()) stopRec('pause', 'micro débranché'); }
+        else if (er === 'network') {
+          if (!opened) { refuse('network'); return; }
+          if (!this.offline && S.rec) {
+            this.offline = true;
+            if (S.partial.trim()) appendFinal(S.partial);
+            S.partial = ''; drawLive();
+            addMark(S.rec, { k: 'p', t: Date.now(), r: 'connexion perdue' });
+            refreshAI(); drawDock();
+            toast('Connexion perdue : c’est noté dans le cours. La transcription reprendra seule dès le retour d’Internet.', 7000);
+          }
+        }
+        // « no-speech » et « aborted » sont sans gravité : on relance.
+      };
+      r.onend = () => {
+        if (this.endWait) { const f = this.endWait; this.endWait = null; f(); return; }
+        if (this.on && this.r === r) setTimeout(() => { if (this.on && this.r === r) { try { r.start(); } catch (e) {} } }, this.offline ? 3000 : 100);
+      };
+      this.r = r; this.on = true; this.offline = false;
+      try { r.start(); } catch (e) { refuse('nomic'); }
+      setTimeout(open, 5000);
+    });
+  },
+  stop() {
+    this.on = false; const r = this.r;
+    if (!r) return Promise.resolve();
+    return new Promise(res => { this.endWait = res; try { r.stop(); } catch (e) { res(); } setTimeout(() => { if (this.endWait) { this.endWait = null; res(); } }, 2500); })
+      .then(() => { if (this.r === r) { r.onresult = r.onend = r.onerror = null; this.r = null; } this.offline = false; refreshAI(); });
+  }
+};
+
+/* Mise en forme anticipée : pendant le cours, les parties terminées sont déjà rédigées. */
+const Pre = { busy: null };
+function preKey(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + t.length; }
+async function preformat() {
+  const c = S.rec;
+  if (Pre.busy || !c || !CFG.pre || S.eng !== 'chrome' || !S.gpu || S.ai || document.hidden) return;
+  if (!(recording() || c.status === 'paused') || !(AI.llm.cached || AI.llm.state === 'ready')) return;
+  const parts = chunks(c); if (parts.length < 2) return;
+  c.pre = c.pre || {};
+  let i = 0; while (i < parts.length - 1 && c.pre[preKey(parts[i])]) i++;
+  if (i >= parts.length - 1) return;
+  Pre.busy = (async () => {
+    try {
+      await LLM.load();
+      if (S.ai) return;
+      const before = i ? c.pre[preKey(parts[i - 1])] : null;
+      const prev = before && before.body ? before.body.slice(-280).replace(/\s+/g, ' ') : '';
+      const t = await LLM.run(partPrompt(c, parts[i], i, 0, prev), () => {}, 1300);
+      c.pre[preKey(parts[i])] = splitPart(t); touch(c);
+    } catch (e) { console.warn('Mise en forme anticipée :', e); }
+  })();
+  await Pre.busy; Pre.busy = null;
+}
+setInterval(preformat, 12000);
+
 /* ---------- Micro ---------- */
 const WORKLET = `class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.pos=0;this.sum=0;this.cnt=0;this.out=new Float32Array(1600);this.n=0;this.e=0}
 process(inputs){const ch=inputs[0]&&inputs[0][0];if(!ch)return true;for(let i=0;i<ch.length;i++){this.sum+=ch[i];this.cnt++;this.pos+=1;if(this.pos>=this.r){this.pos-=this.r;let v=this.sum/this.cnt;this.sum=0;this.cnt=0;v=v>1?1:v<-1?-1:v;this.out[this.n++]=v;this.e+=v*v;if(this.n===1600){this.port.postMessage({pcm:this.out,rms:Math.sqrt(this.e/1600)},[this.out.buffer]);this.out=new Float32Array(1600);this.n=0;this.e=0}}}return true}}
@@ -880,34 +979,36 @@ async function toggleRec() {
   if (!c || c.demo) c = newCourse(true);
   S.rec = c; S.partial = ''; S.lag = 0;
   if (S.tab !== 't') setTab('t');
+  S.eng = useWS() ? 'chrome' : 'whisper';
   setD('starting');
-  const micP = Mic.start();
-  LLM.unload();                    // libère la mémoire pour Whisper
-  ASR.reset(); ASR.load().catch(() => {});
+  let micP;
+  if (S.eng === 'chrome') { ASR.dispose(); micP = WS.start(); }
+  else { micP = Mic.start(); LLM.unload(); ASR.reset(); ASR.load().catch(() => {}); }   // libère la mémoire pour Whisper
   try { await micP; }
   catch (e) {
     setD('idle');
-    toast(e.code === 'insecure' ? 'Le micro exige une adresse sécurisée (https).' : e.code === 'denied' ? 'Le micro a été refusé. Cliquez sur le cadenas à gauche de l’adresse pour l’autoriser.' : 'Aucun micro détecté.', 7000);
+    toast(e.code === 'network' ? 'Pas de connexion : la transcription instantanée a besoin d’Internet. Choisissez Whisper (hors ligne) dans Réglages.' : e.code === 'insecure' ? 'Le micro exige une adresse sécurisée (https).' : e.code === 'denied' ? 'Le micro a été refusé. Cliquez sur le cadenas à gauche de l’adresse pour l’autoriser.' : 'Aucun micro détecté.', 7000);
     return;
   }
   S.listenAt = Date.now(); c.status = 'rec';
   addMark(c, { k: 'r', t: Date.now() });
   touch(c); setD('listening');
   if (viewing(c) && !$('live')) renderBody();
-  if (AI.asr.state !== 'ready') toast('Whisper se charge. Parlez normalement : le son est gardé et sera transcrit dès que l’IA sera prête.', 6000);
+  if (S.eng === 'whisper' && AI.asr.state !== 'ready') toast('Whisper se charge. Parlez normalement : le son est gardé et sera transcrit dès que l’IA sera prête.', 6000);
 }
 function bankTime() { const c = S.rec; if (c && S.listenAt) { c.dur = (c.dur || 0) + (Date.now() - S.listenAt); S.listenAt = 0; } }
 async function stopRec(intent, reason) {
   const c = S.rec; if (!c) return;
-  bankTime(); Mic.release(); setD('finishing');
-  if (AI.asr.state === 'ready' || AI.asr.state === 'loading') { try { await ASR.ready; } catch (e) {} await ASR.flush(); }
+  bankTime(); setD('finishing');
+  if (S.eng === 'chrome') await WS.stop();
+  else { Mic.release(); if (AI.asr.state === 'ready' || AI.asr.state === 'loading') { try { await ASR.ready; } catch (e) {} await ASR.flush(); } }
   if (S.partial.trim()) appendFinal(S.partial);
   S.partial = ''; S.lag = 0; drawLive();
   if (intent !== 'end') { addMark(c, { k: 'p', t: Date.now(), r: reason || 'mise en pause' }); c.status = 'paused'; }
   touch(c); lsSet(LS_MIRROR, null); setD('idle');
 }
 function onAsrFail(msg) {
-  if (recording()) { const c = S.rec; bankTime(); Mic.release(); addMark(c, { k: 'p', t: Date.now(), r: 'la transcription s’est arrêtée' }); c.status = 'paused'; touch(c); setD('idle'); }
+  if (recording() && S.eng === 'whisper') { const c = S.rec; bankTime(); Mic.release(); addMark(c, { k: 'p', t: Date.now(), r: 'la transcription s’est arrêtée' }); c.status = 'paused'; touch(c); setD('idle'); }
   toast('Whisper n’a pas pu démarrer (' + String(msg).slice(0, 90) + '). Vérifiez la connexion pour le premier téléchargement.', 8000);
 }
 function markNote() { if (S.dState !== 'listening' || !S.rec) return; addMark(S.rec, { k: 'n', t: Date.now() }); toast('Repère posé : la suite sera reprise comme dictée.'); }
@@ -940,9 +1041,9 @@ function chunks(c, max = 4500) {
 }
 const ctxOf = c => { const x = [c.subject && 'matière : ' + c.subject, c.klass && 'classe : ' + c.klass].filter(Boolean).join(', '); return x ? ' (' + x + ')' : ''; };
 function partPrompt(c, text, i, n, prev) {
-  return `Tu aides un professeur de lycée. Voici ${n > 1 ? `la partie ${i + 1} sur ${n} de ` : ''}la transcription automatique d’un cours oral${ctxOf(c)}. Elle contient des erreurs de reconnaissance vocale, des répétitions et des passages sans rapport avec le cours.
+  return `Tu aides un professeur de lycée. Voici ${n !== 1 ? (n ? `la partie ${i + 1} sur ${n} de ` : `la partie ${i + 1} de `) : ''}la transcription automatique d’un cours oral${ctxOf(c)}. Elle contient des erreurs de reconnaissance vocale, des répétitions et des passages sans rapport avec le cours.
 
-Écris la trace écrite de ${n > 1 ? 'cette partie' : 'ce cours'}, telle que les élèves doivent l’avoir dans leur cahier.
+Écris la trace écrite de ${n !== 1 ? 'cette partie' : 'ce cours'}, telle que les élèves doivent l’avoir dans leur cahier.
 
 Règles :
 - Quand le professeur dit « notez », « écrivez », « copiez », « je vous dicte », ou après [À NOTER], ce qui suit est dicté : recopie-le fidèlement, en corrigeant seulement la ponctuation et les erreurs évidentes. N’écris pas la consigne elle-même (« notez », « je répète »).
@@ -1000,14 +1101,17 @@ async function generate(c) {
   if (recording()) { toast('Terminez d’abord l’enregistrement.'); return; }
   if (!S.gpu && !MOCK) { toast('La mise en forme a besoin de WebGPU, disponible dans Chrome à jour. Vous pouvez écrire le cours vous-même.', 8000); return; }
   ASR.dispose();                   // libère la mémoire pour l'IA de mise en forme
-  S.ai = { id: c.id, text: '', phase: `Chargement de ${llmLabel()}…` };
+  S.ai = { id: c.id, text: '', phase: LLM.engine ? 'Préparation…' : `Chargement de ${llmLabel()}…` };
   if (S.cur === c) { S.tab = 'c'; renderMain(); }
   drawDock();
   try {
+    if (Pre.busy) { setPhase('Fin de la rédaction en cours…'); await Pre.busy; }
     await LLM.load();
     const parts = chunks(c), traces = [], removed = [];
     const show = extra => { S.ai.text = '## Trace écrite\n' + traces.join('\n\n') + (extra ? '\n\n' + extra : ''); if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (S.cur && S.cur.id === c.id && S.tab === 'c') drawStream(); }); };
     for (let i = 0; i < parts.length; i++) {
+      const hit = c.pre && c.pre[preKey(parts[i])];
+      if (hit) { if (hit.body) traces.push(hit.body); removed.push(...(hit.removed || [])); show(''); continue; }
       setPhase(parts.length > 1 ? `Rédaction de la trace écrite · partie ${i + 1} sur ${parts.length}` : 'Rédaction de la trace écrite');
       const prev = traces.length ? traces[traces.length - 1].slice(-280).replace(/\s+/g, ' ') : '';
       const t = await LLM.run(partPrompt(c, parts[i], i, parts.length, prev), x => show(splitPart(x).body), 1300);
@@ -1019,7 +1123,7 @@ async function generate(c) {
     const fin = await LLM.run(finalPrompt(c, trace), x => show(x.replace(/^\s*#\s.*$/m, '')), 900);
     const full = md('## Trace écrite\n' + traces.join('\n\n') + '\n\n' + fin);
     if (!full.html.trim()) throw new Error('réponse vide');
-    c.doc = full.html; c.removed = [...new Set(removed)].slice(0, 20);
+    c.doc = full.html; c.removed = [...new Set(removed)].slice(0, 20); c.pre = null;
     if (full.title && c.titleAuto) { c.title = full.title.slice(0, 120); c.titleAuto = false; }
     touch(c); toast('Le cours est mis en forme. Vous pouvez le modifier directement.');
   } catch (e) {
@@ -1030,21 +1134,13 @@ async function generate(c) {
 }
 
 /* ---------- Lecteur ---------- */
-// Niveau du micro : dessiné sur un canvas, au plus une fois par image, sans recalcul de mise en page.
-const NB = 40, lv = new Float32Array(NB), cv = $('bars'), cx = cv.getContext('2d', { alpha: true });
-let mRaf = 0, mCol = ['#1d1d1f', '#e5e5ea'];
-function meterColors() { const cs = getComputedStyle(document.documentElement); mCol = [cs.getPropertyValue('--ink').trim() || mCol[0], cs.getPropertyValue('--line').trim() || mCol[1]]; }
-function meter(rms) { lv.copyWithin(0, 1); lv[NB - 1] = Math.min(1, Math.sqrt(rms) * 3.2); if (!mRaf && !document.hidden) mRaf = requestAnimationFrame(drawMeter); }
-function drawMeter() {
-  mRaf = 0;
-  const r = devicePixelRatio || 1, w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
-  if (!w || !h) return;
-  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  cx.clearRect(0, 0, w, h);
-  cx.fillStyle = S.dState === 'listening' ? mCol[0] : mCol[1];
-  const step = w / NB, bw = Math.max(r, step * .55), min = 3 * r;
-  for (let i = 0; i < NB; i++) { const bh = Math.max(min, lv[i] * h); cx.fillRect(Math.round(i * step), Math.round((h - bh) / 2), Math.round(bw), Math.round(bh)); }
-}
+// Indicateur de voix : purement décoratif, animé par le navigateur (CSS) ; le script ne fait que l'allumer ou l'éteindre.
+$('vu').innerHTML = Array.from({ length: 28 }, (_, i) => { const h = .35 + .65 * Math.abs(Math.sin(i * 1.7 + 1)), d = .45 + .4 * Math.abs(Math.cos(i * 2.3)); return `<i style="--h:${h.toFixed(2)};--d:${d.toFixed(2)}s;--dl:-${(i * .13 % 1).toFixed(2)}s"></i>`; }).join('');
+let spk = false, spkT = 0;
+function speaking(on) { if (on === spk) return; spk = on; $('dock').classList.toggle('speaking', on); }
+function pulse(ms = 900) { speaking(true); clearTimeout(spkT); spkT = setTimeout(() => speaking(false), ms); }
+function meter(rms) { if (rms > 0.02) pulse(500); }
+function meterColors() {}
 function drawLag() { $('lag').textContent = recording() && S.lag > 4 ? 'retard ' + Math.round(S.lag) + ' s' : ''; }
 function drawDock() {
   const busy = recording() || S.dState === 'finishing';
@@ -1055,7 +1151,7 @@ function drawDock() {
   if (S.dState === 'starting') sub.textContent = 'Ouverture du micro…';
   else if (S.dState === 'listening') {
     sub.className = 'live';
-    sub.textContent = AI.asr.state === 'loading' ? `Enregistre · Whisper se télécharge ${pct(AI.asr.p)}` : AI.asr.state === 'ready' ? 'En direct · Espace pour mettre en pause' : 'Enregistre · préparation de Whisper…';
+    sub.textContent = S.eng === 'chrome' ? (WS.offline ? 'Connexion perdue · reprise automatique dès le retour d’Internet' : 'En direct · Espace pour mettre en pause') : AI.asr.state === 'loading' ? `Enregistre · Whisper se télécharge ${pct(AI.asr.p)}` : AI.asr.state === 'ready' ? 'En direct · Espace pour mettre en pause' : 'Enregistre · préparation de Whisper…';
   }
   else if (S.dState === 'finishing') sub.textContent = 'Transcription des derniers mots…';
   else if (S.ai) sub.textContent = 'Mise en forme en cours…';
@@ -1069,7 +1165,7 @@ function drawDock() {
   $('markBtn').disabled = S.dState !== 'listening';
   const endOff = !!S.ai || target.demo || S.dState === 'finishing' || (!busy && (!hasSpeech(target) || target.status === 'done'));
   $('endBtn').disabled = $('endBtn2').disabled = endOff;
-  meterColors(); if (!recording()) { lv.fill(0); meter(0); }
+  if (!recording()) { clearTimeout(spkT); speaking(false); }
   drawClock(); drawLag();
 }
 function drawClock() { const t = recording() && S.rec ? S.rec : S.cur; $('clock').textContent = clockFmt(elapsed(t)); }
@@ -1162,7 +1258,7 @@ function ask(title, text, yes, danger) {
 function openSide() { $('side').classList.add('open'); $('scrim').classList.add('open'); }
 function closeSide() { $('side').classList.remove('open'); $('scrim').classList.remove('open'); }
 function toggleMenu(v) { const m = $('menu'); m.hidden = v === undefined ? !m.hidden : !v; $('moreBtn').setAttribute('aria-expanded', !m.hidden); }
-function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); if (typeof meterColors === 'function') { meterColors(); drawMeter(); } }
+function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); }
 document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); });
 
 $('list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const c = b.dataset.id === 'demo' ? DEMO : S.courses.find(x => x.id === b.dataset.id); if (c) select(c); });
@@ -1234,6 +1330,12 @@ function mockWorker() {
     if (m.type === 'flush') send({ type: 'flushed' });
   };
   return w;
+}
+function mockWS() {
+  let n = 0;
+  const r = { start() { setTimeout(() => this.onaudiostart && this.onaudiostart(), 30); this._t = setInterval(() => { n++; const fin = n % 6 === 0; const res = [{ transcript: fin ? 'Voici une phrase de test dictée au micro.' : 'Voici une phrase'.slice(0, 5 + n % 12) }]; res.isFinal = fin; this.onresult && this.onresult({ resultIndex: 0, results: [res] }); }, 300); },
+    stop() { clearInterval(this._t); setTimeout(() => this.onend && this.onend(), 20); } };
+  return r;
 }
 function mockLLM() {
   return { unload: async () => {}, chat: { completions: { create: async ({ messages }) => {
