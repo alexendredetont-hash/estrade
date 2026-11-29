@@ -18,7 +18,7 @@
    Typo     : la police du système (SF Pro, Segoe UI, Roboto sur Chromebook), comme une vraie application. */
 :root{
   --bg:#fff;--canvas:#f5f5f7;--side:#f9f9f9;--sheet:#fff;--elev:#fff;
-  --ink:#1d1d1f;--muted:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--hover:rgba(0,0,0,.045);--active:rgba(0,0,0,.075);
+  --ink:#1d1d1f;--muted:#6e6e73;--faint:#a1a1a6;--line:#e5e5ea;--hover:rgba(0,0,0,.065);--active:rgba(0,0,0,.1);
   --rec:#ff3b30;--rec-soft:#ffeceb;--ok:#34c759;--warn:#ff9f0a;--hl:#fff1a8;--hl-ink:#5c4a00;--pri:#1d1d1f;--on-pri:#fff;
   --sheet-shadow:0 0 0 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05);
   --menu-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.14);
@@ -27,12 +27,12 @@
   color-scheme:light}
 :root[data-theme=dark]{
   --bg:#121212;--canvas:#121212;--side:#000;--sheet:#181818;--elev:#282828;
-  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.07);--active:rgba(255,255,255,.11);
+  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.1);--active:rgba(255,255,255,.15);
   --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#fff;--on-pri:#000;
   --sheet-shadow:0 0 0 1px rgba(255,255,255,.05);--menu-shadow:0 16px 40px rgba(0,0,0,.6);color-scheme:dark}
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{
   --bg:#121212;--canvas:#121212;--side:#000;--sheet:#181818;--elev:#282828;
-  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.07);--active:rgba(255,255,255,.11);
+  --ink:#fff;--muted:#b3b3b3;--faint:#6a6a6a;--line:#2a2a2a;--hover:rgba(255,255,255,.1);--active:rgba(255,255,255,.15);
   --rec:#ff453a;--rec-soft:#3b1614;--ok:#1ed760;--warn:#ffb340;--hl:#4a3f00;--hl-ink:#ffe680;--pri:#fff;--on-pri:#000;
   --sheet-shadow:0 0 0 1px rgba(255,255,255,.05);--menu-shadow:0 16px 40px rgba(0,0,0,.6);color-scheme:dark}}
 [hidden]{display:none!important}
@@ -50,11 +50,13 @@ svg{flex:none}
 
 /* Barre latérale */
 .side{grid-area:side;background:var(--side);display:flex;flex-direction:column;padding:12px 10px 10px;min-height:0}
-.brand{display:flex;align-items:center;gap:10px;padding:8px 10px 16px;font:700 19px/1 var(--display);letter-spacing:-.025em}
-.brand svg{color:var(--pri)}
+.brand{padding:10px 10px 18px;font:600 23px/1 ui-serif,"New York","Iowan Old Style",Charter,Georgia,"Noto Serif",Tinos,serif;letter-spacing:-.02em}
 .nav-btn{display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 10px;border-radius:10px;font-weight:500;transition:background .15s}
 .nav-btn:hover{background:var(--hover)}
-.search{display:flex;align-items:center;gap:11px;height:40px;padding:0 10px;border-radius:10px;color:var(--muted)}
+.search{display:flex;align-items:center;gap:11px;height:40px;padding:0 10px;border-radius:10px;color:var(--muted);cursor:pointer;transition:background .15s}
+.search:hover{background:var(--hover)}
+.search input{cursor:pointer}
+.search input:focus{cursor:text}
 .search:focus-within{background:var(--hover)}
 .search input{border:0;background:none;outline:0;width:100%;font-size:16px;color:var(--ink)}
 .search input::placeholder{color:var(--muted)}
@@ -165,6 +167,8 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .banner b{color:var(--ink)}
 .banner .row{margin-left:auto}
 .doc{font-size:17px;line-height:1.65;outline:0}
+.doc[contenteditable]{min-height:45vh;cursor:text}
+.doc[contenteditable]:empty::before,.doc[contenteditable]>p:only-child:has(br:only-child)::before{content:"Écrivez votre cours ici…";color:var(--faint);pointer-events:none;position:absolute}
 .doc h1{font:700 30px/1.15 var(--display);letter-spacing:-.025em;margin:0 0 18px}
 .doc h2{font:700 21px/1.25 var(--display);letter-spacing:-.02em;margin:40px 0 12px}
 .doc h3{font:600 17.5px/1.35 var(--display);margin:24px 0 6px}
@@ -203,9 +207,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .rec[aria-pressed=true] .i-pause{display:block}
 .rec[aria-pressed=true]::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rec);opacity:.35;animation:ring 2.2s ease-in-out infinite}
 .wave{display:flex;align-items:center;gap:8px;width:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bars{flex:1;display:flex;align-items:center;gap:2px;height:16px}
-.bars i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:height .08s}
-.on .bars i{background:var(--ink)}
+.bars{flex:1;display:block;width:100%;height:16px}
 .right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--pri);color:var(--on-pri);padding:11px 18px;border-radius:12px;font-size:14px;max-width:min(560px,calc(100% - 32px));transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -292,7 +294,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 
 <div class="app">
   <aside class="side" id="side" aria-label="Vos cours">
-    <div class="brand"><svg viewBox="0 0 512 512" width="26" height="26" aria-hidden="true"><rect width="512" height="512" rx="116" fill="currentColor"/><rect x="112" y="316" width="288" height="64" rx="22" fill="var(--side)"/><rect x="176" y="236" width="160" height="64" rx="22" fill="var(--side)"/><circle cx="256" cy="168" r="40" fill="#ff3b30"/></svg>Estrade</div>
+    <div class="brand">Estrade</div>
     <button class="nav-btn" id="newBtn"><svg width="20" height="20"><use href="#i-plus"/></svg>Nouveau cours</button>
     <label class="search"><svg width="19" height="19"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un cours"></label>
     <nav class="list" id="list"></nav>
@@ -380,7 +382,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
         </button>
         <button class="ctl" id="endBtn" title="Terminer le cours et lancer la mise en forme" aria-label="Terminer le cours" disabled><svg width="20" height="20"><use href="#i-stop"/></svg></button>
       </div>
-      <div class="wave"><span id="clock">0:00</span><span class="bars" id="bars"></span><span id="lag"></span></div>
+      <div class="wave"><span id="clock">0:00</span><canvas class="bars" id="bars" aria-hidden="true"></canvas><span id="lag"></span></div>
     </div>
     <div class="right"><button class="btn pri" id="endBtn2" disabled>Terminer le cours</button></div>
   </footer>
@@ -416,7 +418,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS_MIRROR = 'estrade.mirror', LS_LAST = 'estrade.last', LS_THEME = 'estrade.theme', LS_CFG = 'estrade.cfg2';
+const LS_MIRROR = 'estrade.mirror', LS_LAST = 'estrade.last', LS_THEME = 'estrade.theme', LS_CFG = 'estrade.cfg2', LS_LLMOK = 'estrade.llmok';
 const MOCK = new URLSearchParams(location.search).has('demo-ia');   // mode d'essai de l'interface, sans modèles
 const S = { courses: [], cur: null, tab: 't', dState: 'idle', rec: null, listenAt: 0, partial: '', ai: null, dirty: new Set(),
   gpu: false, f16: false, lag: 0 };
@@ -591,11 +593,16 @@ async function checkCache() {
     const keys = await (await caches.open('transformers-cache')).keys();
     AI.asr.cached = keys.some(k => k.url.includes(id) && /encoder/.test(k.url));
   } catch (e) {}
-  try { const w = await webllm(); AI.llm.cached = await w.hasModelInCache(llmId()); } catch (e) {}
+  try {
+    const id = llmId(), ok = lsGet(LS_LLMOK, []).includes(id);
+    let hit = false;
+    if (!ok && 'caches' in window && (await caches.keys()).includes('webllm/model')) hit = (await (await caches.open('webllm/model')).keys()).some(k => k.url.includes('/' + id + '/'));
+    AI.llm.cached = ok || hit;
+  } catch (e) {}
   refreshAI();
 }
 
-const WORKER_SRC = { whisper: "// Estrade : transcription en direct avec Whisper, dans le navigateur (transformers.js).\n// Le son arrive en morceaux de 0,1 s \u00e0 16 kHz. Un passage est \u00ab fig\u00e9 \u00bb apr\u00e8s un court silence.\nimport { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';\n\nenv.allowLocalModels = false;\n\nconst SR = 16000, STEP_MIN = 1.0, SILENCE_END = 0.7, MAX_UTT = 24;\nconst HALLU = /(sous-titr|amara\\.org|merci d.avoir regard|abonnez-vous|radio-canada|st'? ?501|^\\s*(merci|\\.\\.\\.|\u2026)\\s*[.!]?\\s*$|^\\s*\\W*\\s*$)/i;\nlet asr = null;\nconst s = { buf: new Float32Array(0), decoded: 0, silence: 0, speech: false, noise: 0.004, last: '', flush: false, step: STEP_MIN, busy: false };\n\nfunction append(chunk) {\n  const n = new Float32Array(s.buf.length + chunk.length); n.set(s.buf); n.set(chunk, s.buf.length); s.buf = n;\n}\nasync function transcribe(audio) {\n  const out = await asr(audio, { language: 'fr', task: 'transcribe' });\n  const text = (Array.isArray(out) ? out.map(o => o.text).join(' ') : out.text || '').trim();\n  return text.split(/(?<=[.!?\u2026])\\s+/).filter(t => !HALLU.test(t)).join(' ').trim();\n}\nasync function pump() {\n  if (s.busy || !asr) return;\n  s.busy = true;\n  try {\n    for (;;) {\n      const total = s.buf.length, n = Math.min(total, MAX_UTT * SR), secs = n / SR;\n      if (!s.speech) {\n        if (total > 3 * SR) { s.buf = s.buf.slice(-SR / 2); s.decoded = 0; }\n        if (s.flush) { s.flush = false; s.buf = new Float32Array(0); postMessage({ type: 'partial', text: '' }); postMessage({ type: 'flushed' }); }\n        break;\n      }\n      const end = s.flush || (s.silence >= SILENCE_END && secs > 1) || total >= MAX_UTT * SR;\n      if (!end && (n - s.decoded) / SR < s.step) break;\n      const audio = s.buf.slice(0, n);\n      const t0 = performance.now();\n      let text = '';\n      try { text = await transcribe(audio); } catch (e) { postMessage({ type: 'error', message: String(e && e.message || e) }); }\n      s.step = Math.max(STEP_MIN, (performance.now() - t0) / 1000 * 1.5);\n      s.decoded = n;\n      if (end) {\n        if (text) postMessage({ type: 'final', text });\n        s.buf = s.buf.slice(n); s.decoded = 0; s.last = ''; s.speech = s.buf.length > SR;\n        postMessage({ type: 'partial', text: '' });\n        if (s.flush && s.buf.length < SR / 4) { s.flush = false; s.buf = new Float32Array(0); postMessage({ type: 'flushed' }); break; }\n      } else if (text && text !== s.last) {\n        s.last = text; postMessage({ type: 'partial', text });\n      }\n      postMessage({ type: 'lag', s: Math.max(0, s.buf.length - (end ? 0 : n)) / SR });\n    }\n  } finally { s.busy = false; }\n}\n\nself.onmessage = async ({ data: m }) => {\n  if (m.type === 'load') {\n    const files = new Map();\n    try {\n      asr = await pipeline('automatic-speech-recognition', m.model, {\n        device: m.device, dtype: m.dtype,\n        progress_callback: p => {\n          if (p.status === 'progress' && p.file) {\n            files.set(p.file, [p.loaded || 0, p.total || 0]);\n            let a = 0, b = 0; for (const [l, t] of files.values()) { a += l; b += t; }\n            postMessage({ type: 'progress', pct: b ? a / b : 0, bytes: b });\n          }\n        }\n      });\n      await asr(new Float32Array(SR), { language: 'fr', task: 'transcribe' });   // pr\u00e9chauffage\n      postMessage({ type: 'ready' });\n      pump();\n    } catch (e) {\n      postMessage({ type: 'fail', message: String(e && e.message || e) });\n    }\n  } else if (m.type === 'audio') {\n    const chunk = m.pcm;\n    let e = 0; for (let i = 0; i < chunk.length; i++) e += chunk[i] * chunk[i];\n    const rms = Math.sqrt(e / chunk.length), thr = Math.max(0.008, s.noise * 2.5);\n    if (rms < thr) { s.silence += chunk.length / SR; s.noise = 0.98 * s.noise + 0.02 * rms; }\n    else { s.silence = 0; s.speech = true; }\n    append(chunk);\n    pump();\n  } else if (m.type === 'flush') {\n    s.flush = true;\n    if (!asr) { postMessage({ type: 'flushed' }); return; }\n    pump();\n  } else if (m.type === 'reset') {\n    Object.assign(s, { buf: new Float32Array(0), decoded: 0, silence: 0, speech: false, last: '', flush: false });\n  }\n};\n", llm: "// Estrade : moteur de l'IA de mise en forme (WebLLM), dans un fil s\u00e9par\u00e9 pour garder la page fluide.\nimport { WebWorkerMLCEngineHandler } from 'https://esm.run/@mlc-ai/web-llm@0.2.89';\n\nconst handler = new WebWorkerMLCEngineHandler();\nself.onmessage = msg => handler.onmessage(msg);\n" };
+const WORKER_SRC = { whisper: "// Estrade : transcription en direct avec Whisper, dans le navigateur (transformers.js).\n// Le son arrive en morceaux de 0,1 s \u00e0 16 kHz. Un passage est \u00ab fig\u00e9 \u00bb apr\u00e8s un court silence.\nimport { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';\n\nenv.allowLocalModels = false;\n\nconst SR = 16000, STEP_MIN = 1.5, SILENCE_END = 0.7, MAX_UTT = 16;\nconst HALLU = /(sous-titr|amara\\.org|merci d.avoir regard|abonnez-vous|radio-canada|st'? ?501|^\\s*(merci|\\.\\.\\.|\u2026)\\s*[.!]?\\s*$|^\\s*\\W*\\s*$)/i;\nlet asr = null;\nconst s = { buf: new Float32Array(0), decoded: 0, silence: 0, speech: false, noise: 0.004, last: '', flush: false, step: 1.5, busy: false };\n\nfunction append(chunk) {\n  const n = new Float32Array(s.buf.length + chunk.length); n.set(s.buf); n.set(chunk, s.buf.length); s.buf = n;\n}\nasync function transcribe(audio) {\n  const out = await asr(audio, { language: 'fr', task: 'transcribe' });\n  const text = (Array.isArray(out) ? out.map(o => o.text).join(' ') : out.text || '').trim();\n  return text.split(/(?<=[.!?\u2026])\\s+/).filter(t => !HALLU.test(t)).join(' ').trim();\n}\nasync function pump() {\n  if (s.busy || !asr) return;\n  s.busy = true;\n  try {\n    for (;;) {\n      const total = s.buf.length, n = Math.min(total, MAX_UTT * SR), secs = n / SR;\n      if (!s.speech) {\n        if (total > 3 * SR) { s.buf = s.buf.slice(-SR / 2); s.decoded = 0; }\n        if (s.flush) { s.flush = false; s.buf = new Float32Array(0); postMessage({ type: 'partial', text: '' }); postMessage({ type: 'flushed' }); }\n        break;\n      }\n      const end = s.flush || (s.silence >= SILENCE_END && secs > 1) || total >= MAX_UTT * SR;\n      if (!end && (n - s.decoded) / SR < s.step) break;\n      const audio = s.buf.slice(0, n);\n      const t0 = performance.now();\n      let text = '';\n      try { text = await transcribe(audio); } catch (e) { postMessage({ type: 'error', message: String(e && e.message || e) }); }\n      s.step = Math.max(STEP_MIN, (performance.now() - t0) / 1000 * 2);\n      s.decoded = n;\n      if (end) {\n        if (text) postMessage({ type: 'final', text });\n        s.buf = s.buf.slice(n); s.decoded = 0; s.last = ''; s.speech = s.buf.length > SR;\n        postMessage({ type: 'partial', text: '' });\n        if (s.flush && s.buf.length < SR / 4) { s.flush = false; s.buf = new Float32Array(0); postMessage({ type: 'flushed' }); break; }\n      } else if (text && text !== s.last) {\n        s.last = text; postMessage({ type: 'partial', text });\n      }\n      postMessage({ type: 'lag', s: Math.max(0, s.buf.length - (end ? 0 : n)) / SR });\n    }\n  } finally { s.busy = false; }\n}\n\nself.onmessage = async ({ data: m }) => {\n  if (m.type === 'load') {\n    const files = new Map();\n    try {\n      asr = await pipeline('automatic-speech-recognition', m.model, {\n        device: m.device, dtype: m.dtype,\n        progress_callback: p => {\n          if (p.status === 'progress' && p.file) {\n            files.set(p.file, [p.loaded || 0, p.total || 0]);\n            let a = 0, b = 0; for (const [l, t] of files.values()) { a += l; b += t; }\n            postMessage({ type: 'progress', pct: b ? a / b : 0, bytes: b });\n          }\n        }\n      });\n      await asr(new Float32Array(SR), { language: 'fr', task: 'transcribe' });   // pr\u00e9chauffage\n      postMessage({ type: 'ready' });\n      pump();\n    } catch (e) {\n      postMessage({ type: 'fail', message: String(e && e.message || e) });\n    }\n  } else if (m.type === 'audio') {\n    const chunk = m.pcm;\n    let e = 0; for (let i = 0; i < chunk.length; i++) e += chunk[i] * chunk[i];\n    const rms = Math.sqrt(e / chunk.length), thr = Math.max(0.008, s.noise * 2.5);\n    if (rms < thr) { s.silence += chunk.length / SR; s.noise = 0.98 * s.noise + 0.02 * rms; }\n    else { s.silence = 0; s.speech = true; }\n    append(chunk);\n    pump();\n  } else if (m.type === 'flush') {\n    s.flush = true;\n    if (!asr) { postMessage({ type: 'flushed' }); return; }\n    pump();\n  } else if (m.type === 'reset') {\n    Object.assign(s, { buf: new Float32Array(0), decoded: 0, silence: 0, speech: false, last: '', flush: false });\n  }\n};\n", llm: "// Estrade : moteur de l'IA de mise en forme (WebLLM), dans un fil s\u00e9par\u00e9 pour garder la page fluide.\nimport { WebWorkerMLCEngineHandler } from 'https://esm.run/@mlc-ai/web-llm@0.2.89';\n\nconst handler = new WebWorkerMLCEngineHandler();\nself.onmessage = msg => handler.onmessage(msg);\n" };
 const workerURL = k => URL.createObjectURL(new Blob([WORKER_SRC[k]], { type: 'text/javascript' }));
 /* ---------- Moteur de transcription (Whisper dans un Worker) ---------- */
 const ASR = {
@@ -649,6 +656,7 @@ const LLM = {
         this.engine = await w.CreateWebWorkerMLCEngine(this.worker, id, { initProgressCallback: r => { AI.llm.p = r.progress || 0; refreshAI(); if (S.ai) drawAiHead(); } });
       }
       this.model = id; AI.llm.state = 'ready'; AI.llm.cached = true; refreshAI();
+      if (!MOCK) lsSet(LS_LLMOK, [...new Set([...lsGet(LS_LLMOK, []), id])]);
       return this.engine;
     } catch (e) {
       AI.llm.state = 'fail'; AI.llm.msg = String(e && e.message || e).slice(0, 120); refreshAI(); await this.unload(true); throw e;
@@ -681,7 +689,7 @@ $('freeBtn').onclick = async () => {
     const w = await webllm(), keep = llmId();
     for (const m of Object.values(LLM_MODELS)) for (const id of [m.id, m.id.replace('q4f16_1', 'q4f32_1')]) if (id !== keep) { try { await w.deleteModelAllInfoInCache(id); } catch (e) {} }
     try { for (const k of await caches.keys()) { if (/whisper|transformers/i.test(k)) { const c = await caches.open(k), ks = await c.keys(), cur = ASR_MODELS[asrKey()].id; for (const r of ks) if (!r.url.includes(cur)) await c.delete(r); } } } catch (e) {}
-    toast('Espace libéré. Vos cours n’ont pas été touchés.');
+    lsSet(LS_LLMOK, lsGet(LS_LLMOK, []).filter(x => x === keep)); toast('Espace libéré. Vos cours n’ont pas été touchés.');
   } catch (e) { toast('Impossible de libérer l’espace maintenant.'); }
 };
 
@@ -762,6 +770,14 @@ function renderBody() {
   b.innerHTML = rm + `<div class="doc" id="doc" ${c.demo ? '' : 'contenteditable="true" spellcheck="true"'}>${clean(c.doc)}</div>`;
   $('fmt').hidden = !!c.demo;
 }
+function placeCaret(d) {
+  if (!d) return;
+  if (!d.firstChild) d.innerHTML = '<p><br></p>';
+  d.focus();
+  const r = document.createRange(), first = d.firstElementChild || d;
+  r.setStart(first, 0); r.collapse(true);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
 function renderMain() {
   const c = S.cur;
   $('title').value = c.title; $('subject').value = c.subject; $('klass').value = c.klass;
@@ -777,6 +793,7 @@ function renderMain() {
 function select(c, tab) {
   S.cur = c; S.tab = tab || (c.doc && c.status === 'done' ? 'c' : 't');
   renderList(); renderMain(); closeSide();
+  if (!c.demo && c.status !== 'done' && AI.asr.cached && !S.ai) (window.requestIdleCallback || setTimeout)(() => { if (!S.ai) ASR.load().catch(() => {}); }, { timeout: 4000 });
   $('canvas').scrollTop = S.tab === 't' ? $('canvas').scrollHeight : 0;
 }
 function newCourse(open = true) {
@@ -1013,8 +1030,21 @@ async function generate(c) {
 }
 
 /* ---------- Lecteur ---------- */
-const NB = 36; $('bars').innerHTML = '<i></i>'.repeat(NB); const bars = [...$('bars').children]; const lv = new Array(NB).fill(0);
-function meter(rms) { lv.shift(); lv.push(Math.min(1, Math.sqrt(rms) * 3.2)); bars.forEach((b, i) => { b.style.height = Math.max(3, Math.round(lv[i] * 16)) + 'px'; }); }
+// Niveau du micro : dessiné sur un canvas, au plus une fois par image, sans recalcul de mise en page.
+const NB = 40, lv = new Float32Array(NB), cv = $('bars'), cx = cv.getContext('2d', { alpha: true });
+let mRaf = 0, mCol = ['#1d1d1f', '#e5e5ea'];
+function meterColors() { const cs = getComputedStyle(document.documentElement); mCol = [cs.getPropertyValue('--ink').trim() || mCol[0], cs.getPropertyValue('--line').trim() || mCol[1]]; }
+function meter(rms) { lv.copyWithin(0, 1); lv[NB - 1] = Math.min(1, Math.sqrt(rms) * 3.2); if (!mRaf && !document.hidden) mRaf = requestAnimationFrame(drawMeter); }
+function drawMeter() {
+  mRaf = 0;
+  const r = devicePixelRatio || 1, w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+  if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  cx.clearRect(0, 0, w, h);
+  cx.fillStyle = S.dState === 'listening' ? mCol[0] : mCol[1];
+  const step = w / NB, bw = Math.max(r, step * .55), min = 3 * r;
+  for (let i = 0; i < NB; i++) { const bh = Math.max(min, lv[i] * h); cx.fillRect(Math.round(i * step), Math.round((h - bh) / 2), Math.round(bw), Math.round(bh)); }
+}
 function drawLag() { $('lag').textContent = recording() && S.lag > 4 ? 'retard ' + Math.round(S.lag) + ' s' : ''; }
 function drawDock() {
   const busy = recording() || S.dState === 'finishing';
@@ -1030,7 +1060,7 @@ function drawDock() {
   else if (S.dState === 'finishing') sub.textContent = 'Transcription des derniers mots…';
   else if (S.ai) sub.textContent = 'Mise en forme en cours…';
   else if (target.demo) sub.textContent = 'Exemple · Espace pour créer un cours';
-  else if (target.status === 'paused') { const p = [...target.paras].reverse().find(x => x.k === 'p'); sub.textContent = 'En pause' + (p ? ' · ' + p.r : '') + ' · Espace pour reprendre'; }
+  else if (target.status === 'paused') { const p = [...target.paras].reverse().find(x => x.k === 'p'); sub.textContent = 'En pause' + (p && p.r && p.r !== 'mise en pause' ? ' · ' + p.r : '') + ' · Espace pour reprendre'; }
   else sub.textContent = [target.subject, target.klass].filter(Boolean).join(' · ') || (target.status === 'done' ? 'Cours terminé' : 'Prêt à enregistrer');
   $('dock').classList.toggle('on', S.dState === 'listening');
   const r = $('recBtn'); r.setAttribute('aria-pressed', recording());
@@ -1039,7 +1069,7 @@ function drawDock() {
   $('markBtn').disabled = S.dState !== 'listening';
   const endOff = !!S.ai || target.demo || S.dState === 'finishing' || (!busy && (!hasSpeech(target) || target.status === 'done'));
   $('endBtn').disabled = $('endBtn2').disabled = endOff;
-  if (!recording()) { lv.fill(0); meter(0); }
+  meterColors(); if (!recording()) { lv.fill(0); meter(0); }
   drawClock(); drawLag();
 }
 function drawClock() { const t = recording() && S.rec ? S.rec : S.cur; $('clock').textContent = clockFmt(elapsed(t)); }
@@ -1132,7 +1162,7 @@ function ask(title, text, yes, danger) {
 function openSide() { $('side').classList.add('open'); $('scrim').classList.add('open'); }
 function closeSide() { $('side').classList.remove('open'); $('scrim').classList.remove('open'); }
 function toggleMenu(v) { const m = $('menu'); m.hidden = v === undefined ? !m.hidden : !v; $('moreBtn').setAttribute('aria-expanded', !m.hidden); }
-function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); }
+function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); if (typeof meterColors === 'function') { meterColors(); drawMeter(); } }
 document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); });
 
 $('list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const c = b.dataset.id === 'demo' ? DEMO : S.courses.find(x => x.id === b.dataset.id); if (c) select(c); });
@@ -1160,7 +1190,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-act]
   else if (act === 'new') newCourse(true);
   else if (act === 'gen') generate(S.cur);
   else if (act === 'prep') { $('setBtn').click(); prepareAll(); }
-  else if (act === 'write') { let c = S.cur; if (c.demo) c = newCourse(false); c.doc = '<p></p>'; touch(c); select(c, 'c'); const d = $('doc'); if (d) d.focus(); }
+  else if (act === 'write') { let c = S.cur; if (c.demo) c = newCourse(false); c.doc = '<p><br></p>'; touch(c); select(c, 'c'); placeCaret($('doc')); }
 });
 let listT;
 for (const key of ['title', 'subject', 'klass']) {
@@ -1177,6 +1207,7 @@ $('body').addEventListener('input', e => {
   if (p) { const para = c.paras[+p.dataset.i]; if (para) { para.x = p.innerText.replace(/\n+/g, ' '); touch(c); } return; }
   if (e.target.id === 'doc') { clearTimeout(edT); edT = setTimeout(() => { c.doc = clean(e.target.innerHTML); touch(c); }, 600); }
 });
+$('sheet').addEventListener('mousedown', e => { const d = $('doc'); if (!d || !d.isContentEditable || d.contains(e.target) || e.target.closest('input,button,.note')) return; e.preventDefault(); placeCaret(d); const r = document.createRange(); r.selectNodeContents(d); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); });
 $('body').addEventListener('paste', e => { if (!e.target.closest('p[data-i]')) return; e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
 $('fmt').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
 $('fmt').addEventListener('click', e => { const b = e.target.closest('button[data-cmd]'); if (!b) return; const d = $('doc'); if (!d) return;
