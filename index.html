@@ -192,7 +192,11 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .now .txt span.live{color:var(--ink);font-weight:600}
 .ctr{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(520px,40vw)}
 .ctr-row{display:flex;align-items:center;gap:18px}
-.ctl{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--muted);transition:color .15s}
+.ctl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--muted);transition:color .15s,background .15s}
+.ctl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.para.dict{padding-left:14px;border-left:3px solid var(--ink)}
+.para.dict p{font-weight:500;color:var(--ink)}
+.dict-l{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .ctl:hover{color:var(--ink)}
 .ctl:disabled{opacity:.3;cursor:default}
 .rec{position:relative;width:48px;height:48px;border-radius:50%;background:var(--rec);color:#fff;display:grid;place-items:center;transition:transform .12s}
@@ -220,6 +224,17 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .opt:hover{background:var(--hover)}
 .opt input{margin:3px 0 0;accent-color:var(--ink);width:17px;height:17px;flex:none}
 .opt b{display:block;font-weight:600;font-size:14.5px}
+.badge{display:inline-block;font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;font-weight:500;color:var(--muted);vertical-align:1px}
+.sub-h{font-size:12.5px;font-weight:500;color:var(--muted);margin:16px 12px 2px}
+.key-box{margin:4px 0 4px;padding:14px;border-radius:12px;background:var(--hover);font-size:13px;color:var(--muted)}
+.key-box b{color:var(--ink);font-weight:600}
+.key-box ol{margin:8px 0 10px;padding-left:20px}
+.key-box a{color:var(--ink)}
+.key-box .row{gap:8px;flex-wrap:nowrap}
+.key-box input{flex:1;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
+.key-box input:focus{border-color:var(--ink)}
+.key-box small{display:block;margin-top:8px}
+.note.warn{background:var(--hover);border-left:3px solid var(--ink)}
 .opt span{display:block;font-size:12.5px;color:var(--muted)}
 .opt.off{opacity:.45;pointer-events:none}
 .env{font-size:12.5px;color:var(--muted);padding:10px 12px;border-radius:12px;background:var(--hover);margin-top:6px}
@@ -276,7 +291,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M4 18v-5.2C4 8.9 5.9 6.4 9.6 5.3l.7 1.6C8.3 7.8 7.3 9.2 7.2 11H10v7H4Zm9.5 0v-5.2c0-3.9 1.9-6.4 5.6-7.5l.7 1.6c-2 .9-3 2.3-3.1 4.1h2.8v7h-6Z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
@@ -374,7 +389,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
     </div>
     <div class="ctr">
       <div class="ctr-row">
-        <button class="ctl" id="markBtn" title="À noter : la suite est dictée (N)" aria-label="Marquer : la suite est à noter" disabled><svg width="20" height="20"><use href="#i-pin"/></svg></button>
+        <button class="ctl" id="markBtn" aria-pressed="false" title="Dictée : ce que vous dites est noté mot pour mot, sans les répétitions (N)" aria-label="Dictée (N)" disabled><svg width="20" height="20"><use href="#i-quote"/></svg></button>
         <button class="rec" id="recBtn" aria-pressed="false" aria-label="Démarrer l’enregistrement (Espace)">
           <svg class="i-mic" width="22" height="22"><use href="#i-mic"/></svg><svg class="i-pause" width="20" height="20"><use href="#i-pause"/></svg>
         </button>
@@ -396,13 +411,21 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 
 <div class="modal" id="settings" hidden>
   <div class="card wide" role="dialog" aria-modal="true" aria-labelledby="sTitle">
-    <h2 id="sTitle">IA sur cet appareil</h2>
-    <p>La transcription instantanée utilise la reconnaissance vocale de Chrome (en ligne). Les autres IA se téléchargent une seule fois dans ce navigateur, puis fonctionnent sans Internet.</p>
+    <h2 id="sTitle">Réglages</h2>
+    <p>Les options recommandées fonctionnent en ligne : rien à télécharger, et le Chromebook reste fluide. Les autres options tournent sur l’appareil, sans Internet, mais plus lentement.</p>
     <h3>Transcription en direct</h3>
     <div id="optA"></div>
     <h3>Mise en forme du cours</h3>
     <div id="optL"></div>
-    <label class="opt"><input type="checkbox" id="preChk"><span><b>Préparer la mise en forme pendant le cours</b><span>Avec la transcription instantanée, l’IA rédige déjà les premières parties pendant que vous parlez : à la fin, le cours est prêt beaucoup plus vite.</span></span></label>
+    <div class="key-box" id="keyBox">
+      <b>Clé Gemini gratuite</b> · à faire une seule fois, sur chaque appareil
+      <ol><li>Ouvrez <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> avec votre compte Google.</li><li>Cliquez sur « Create API key » (ou « Créer une clé API »), puis copiez la clé.</li><li>Collez-la ici et cliquez sur Vérifier.</li></ol>
+      <div class="row"><input id="gKey" type="password" autocomplete="off" spellcheck="false" placeholder="Collez la clé ici"><button class="btn sm" id="gSave">Vérifier</button><button class="btn sm" id="gDel" hidden>Retirer</button></div>
+      <small id="gMsg">Gratuit, sans carte bancaire. La clé reste uniquement dans ce navigateur. Avec l’offre gratuite, Google peut utiliser les textes envoyés pour améliorer ses services.</small>
+    </div>
+    <div class="sub-h">Sur l’appareil · sans Internet, mais plus lent</div>
+    <div id="optL2"></div>
+    <label class="opt" id="preRow"><input type="checkbox" id="preChk"><span><b>Préparer la mise en forme pendant le cours</b><span>Avec la transcription instantanée, l’IA rédige déjà les premières parties pendant que vous parlez : à la fin, le cours est prêt beaucoup plus vite.</span></span></label>
     <div class="env" id="envInfo"></div>
     <h3>Espace</h3>
     <div class="row"><button class="btn sm" id="freeBtn">Supprimer les IA non utilisées</button></div>
@@ -431,7 +454,7 @@ const clockFmt = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 360
   return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const hasSpeech = c => !!c && c.paras.some(p => p.k === 's' && p.x.trim());
+const hasSpeech = c => !!c && c.paras.some(p => (p.k === 's' || p.k === 'd') && p.x.trim());
 const isEmpty = c => !c.paras.length && !c.doc && c.titleAuto && !c.subject && !c.klass;
 const recording = () => S.dState === 'listening' || S.dState === 'starting';
 const elapsed = c => (c.dur || 0) + (S.rec === c && S.listenAt ? Date.now() - S.listenAt : 0);
@@ -540,9 +563,10 @@ const ASR_MODELS = {
   turbo: { id: 'onnx-community/whisper-large-v3-turbo', label: 'Très précis · Whisper Large v3 Turbo', size: '≈ 1,3 Go', note: 'Appareils puissants (téléphone récent haut de gamme, PC avec bonne carte graphique).', gpu: true }
 };
 const LLM_MODELS = {
+  gemini:    { id: 'gemini', label: 'Gemini · en ligne', by: 'Google', size: 'rien à télécharger', note: 'Rapide et meilleure rédaction ; le Chromebook ne fait aucun calcul. Gratuit avec une clé Google personnelle (voir ci-dessous).' },
   nano:      { id: 'nano', label: 'Gemini Nano · intégrée à Chrome', by: 'Google', size: 'rien à télécharger dans le site', note: 'Le plus simple et le plus léger pour le site. Seulement sur Chromebook Plus et ordinateurs récents.' },
   qwen06:    { id: 'Qwen3-0.6B-q4f16_1-MLC', label: 'Qwen3 · 0,6B (ultra léger)', by: 'Alibaba · Apache 2.0', size: '≈ 350 Mo', note: 'Très léger et rapide, mais cours moins bien rédigés.' },
-  qwen:      { id: 'Qwen3-1.7B-q4f16_1-MLC', label: 'Qwen3 · 1,7B', by: 'Alibaba · Apache 2.0', size: '≈ 1 Go', note: 'Recommandé : bon compromis poids / qualité.' },
+  qwen:      { id: 'Qwen3-1.7B-q4f16_1-MLC', label: 'Qwen3 · 1,7B', by: 'Alibaba · Apache 2.0', size: '≈ 1 Go', note: 'Bon compromis poids / qualité.' },
   ministral: { id: 'Ministral-3-3B-Instruct-2512-BF16-q4f16_1-MLC', label: 'Ministral 3 · 3B', by: 'Mistral AI (France) · Apache 2.0', size: '≈ 2 Go', note: 'Meilleur français, plus lourd.' },
   mistral7:  { id: 'Mistral-7B-Instruct-v0.3-q4f16_1-MLC', label: 'Mistral 7B', by: 'Mistral AI · Apache 2.0', size: '≈ 4 Go', note: 'Meilleur résultat, il faut une machine puissante.' }
 };
@@ -565,10 +589,10 @@ const llmKey = () => {
   const k = CFG.llm, nano = NANO.st !== 'unavailable';
   if (k === 'nano') return nano ? 'nano' : 'qwen';
   if (k && k !== 'auto' && LLM_MODELS[k]) return k;
-  return NANO.st === 'available' || (nano && !S.gpu) ? 'nano' : 'qwen';
+  return 'gemini';
 };
-const canFormat = () => S.gpu || llmKey() === 'nano';
-const llmId = () => { const id = LLM_MODELS[llmKey()].id; return id === 'nano' || S.f16 ? id : id.replace('q4f16_1', 'q4f32_1'); };
+const canFormat = () => S.gpu || llmKey() === 'nano' || llmKey() === 'gemini';
+const llmId = () => { const id = LLM_MODELS[llmKey()].id; return id === 'nano' || id === 'gemini' || S.f16 ? id : id.replace('q4f16_1', 'q4f32_1'); };
 const llmLabel = () => LLM_MODELS[llmKey()].label;
 async function detectGPU() {
   try { const ad = navigator.gpu && await navigator.gpu.requestAdapter(); S.gpu = !!ad; S.f16 = !!(ad && ad.features.has('shader-f16')); }
@@ -577,10 +601,17 @@ async function detectGPU() {
 function renderSettings() {
   const ak = asrKey();
   $('preChk').checked = !!CFG.pre;
-  $('optA').innerHTML = Object.entries(ASR_MODELS).filter(([k]) => k !== 'chrome' || HAS_WS).map(([k, m]) => `<label class="opt ${m.gpu && !S.gpu ? 'off' : ''}"><input type="radio" name="asr" value="${k}" ${k === ak ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.size)} · ${esc(m.note)}${m.gpu && !S.gpu ? ' Indisponible sans WebGPU.' : ''}</span></span></label>`).join('');
+  $('optA').innerHTML = Object.entries(ASR_MODELS).filter(([k]) => k !== 'chrome' || HAS_WS).map(([k, m]) => `<label class="opt ${m.gpu && !S.gpu ? 'off' : ''}"><input type="radio" name="asr" value="${k}" ${k === ak ? 'checked' : ''}><span><b>${esc(m.label)}${k === (HAS_WS ? 'chrome' : 'base') ? '<em class="badge">Recommandé</em>' : ''}</b><span>${esc(m.size)} · ${esc(m.note)}${m.gpu && !S.gpu ? ' Indisponible sans WebGPU.' : ''}</span></span></label>`).join('');
   const lk = llmKey();
-  $('optL').innerHTML = Object.entries(LLM_MODELS).filter(([k]) => k !== 'nano' || NANO.st !== 'unavailable').map(([k, m]) => `<label class="opt ${k !== 'nano' && !S.gpu ? 'off' : ''}"><input type="radio" name="llm" value="${k}" ${k === lk ? 'checked' : ''}><span><b>${esc(m.label)}</b><span>${esc(m.by)} · ${esc(m.size)} · ${esc(m.note)}</span></span></label>`).join('');
-  $('envInfo').textContent = (NANO.st !== 'unavailable' ? 'Gemini Nano est disponible dans ce Chrome. ' : '') + (S.gpu ? 'WebGPU disponible : les IA utilisent la carte graphique de cet appareil.' : 'WebGPU indisponible dans ce navigateur : la transcription fonctionne (plus lentement) mais pas la mise en forme. Utilisez Chrome à jour.') + (S.quota ? ' Espace disponible pour le site : ' + S.quota + '.' : '');
+  const lopt = ([k, m]) => `<label class="opt ${k !== 'nano' && !S.gpu ? 'off' : ''}"><input type="radio" name="llm" value="${k}" ${k === lk ? 'checked' : ''}><span><b>${esc(m.label)}${k === 'gemini' ? '<em class="badge">Recommandé</em>' : ''}</b><span>${esc(m.by)} · ${esc(m.size)} · ${esc(m.note)}</span></span></label>`;
+  const all = Object.entries(LLM_MODELS).filter(([k]) => k !== 'nano' || NANO.st !== 'unavailable');
+  $('optL').innerHTML = all.filter(([k]) => k === 'gemini').map(lopt).join('');
+  $('optL2').innerHTML = all.filter(([k]) => k !== 'gemini').map(lopt).join('');
+  $('gKey').placeholder = GEM.key() ? 'Clé enregistrée sur cet appareil ✓' : 'Collez la clé ici';
+  $('gDel').hidden = !GEM.key();
+  $('preRow').hidden = lk === 'gemini';
+  $('prepBtn').hidden = useWS() && lk === 'gemini';
+  $('envInfo').textContent = (NANO.st !== 'unavailable' ? 'Gemini Nano est disponible dans ce Chrome. ' : '') + (S.gpu ? 'Les options sur l’appareil utilisent la carte graphique (WebGPU).' : 'Les options de mise en forme sur l’appareil ne marchent pas dans ce navigateur (WebGPU absent) ; l’option en ligne fonctionne.') + (S.quota ? ' Espace disponible pour le site : ' + S.quota + '.' : '');
 }
 $('settings').addEventListener('change', e => {
   if (e.target.name === 'asr') { CFG.asr = e.target.value; if (CFG.asr !== 'chrome') CFG.wh = CFG.asr; lsSet(LS_CFG, CFG); if (!recording()) ASR.dispose(); refreshAI(); checkCache(); }
@@ -621,6 +652,7 @@ async function checkCache() {
     AI.asr.cached = keys.some(k => k.url.includes(id) && /encoder/.test(k.url));
   } catch (e) {}
   try {
+    if (llmId() === 'gemini') { AI.llm.cached = !!GEM.key(); throw 0; }
     if (llmId() === 'nano') { AI.llm.cached = NANO.st === 'available'; throw 0; }
     const id = llmId(), ok = lsGet(LS_LLMOK, []).includes(id);
     let hit = false;
@@ -664,6 +696,57 @@ const ASR = {
   flush() { if (!this.w) return Promise.resolve(); return new Promise(res => { this.flushDone = res; this.w.postMessage({ type: 'flush' }); setTimeout(res, 90000); }).then(() => { this.flushDone = null; }); },
   reset() { if (this.w) this.w.postMessage({ type: 'reset' }); },
   dispose() { if (this.w) this.w.terminate(); this.w = null; this.ready = null; if (AI.asr.state !== 'fail') AI.asr.state = 'idle'; refreshAI(); }
+};
+
+/* ---------- IA de mise en forme en ligne : Gemini (clé gratuite, gardée dans ce navigateur) ---------- */
+const LS_GKEY = 'estrade.gkey';
+const GEM = {
+  key: () => lsGet(LS_GKEY, ''),
+  base: 'https://generativelanguage.googleapis.com/v1beta/models',
+  async check(key) {
+    if (MOCK) return ['gemini-flash-latest'];
+    const r = await fetch(this.base + '?pageSize=200&key=' + encodeURIComponent(key));
+    if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'clé refusée par Google' : 'erreur ' + r.status);
+    const j = await r.json();
+    return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+  },
+  pick(names) {
+    for (const m of ['gemini-flash-latest', 'gemini-flash-lite-latest']) if (names.includes(m)) return m;
+    const f = names.filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n)).sort((a, b) => parseFloat(b.split('-')[1]) - parseFloat(a.split('-')[1]) || a.length - b.length);
+    return f[0] || 'gemini-flash-latest';
+  },
+  async run(prompt, onText) {
+    if (MOCK) return mockGemini(onText);
+    const key = this.key(); if (!key) throw new Error('clé Gemini manquante');
+    const order = [CFG.gmodel, 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter((m, i, a) => m && a.indexOf(m) === i);
+    let last = null;
+    for (const model of order) {
+      const r = await fetch(`${this.base}/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 16000 } })
+      });
+      if (!r.ok) {
+        let m = ''; try { m = ((await r.json()).error || {}).message || ''; } catch (e) {}
+        last = new Error(r.status === 429 ? 'la limite gratuite de Google est atteinte pour le moment ; réessayez dans une minute' : r.status === 400 || r.status === 403 ? 'Google refuse la clé (' + m.slice(0, 90) + ')' : 'erreur ' + r.status + (m ? ' : ' + m.slice(0, 90) : ''));
+        if (r.status === 404 || r.status === 429 || r.status >= 500) continue;
+        throw last;
+      }
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', t = '';
+      for (;;) {
+        const { value, done } = await rd.read(); if (done) break;
+        buf += dec.decode(value, { stream: true }); let k;
+        while ((k = buf.indexOf('\n')) >= 0) {
+          const ln = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+          if (!ln.startsWith('data:')) continue;
+          try { const j = JSON.parse(ln.slice(5)); for (const p of (((j.candidates || [])[0] || {}).content || {}).parts || []) if (p.text && !p.thought) t += p.text; onText(t); } catch (e) {}
+        }
+      }
+      if (!t.trim()) { last = new Error('réponse vide de ' + model); continue; }
+      if (model !== CFG.gmodel) { CFG.gmodel = model; lsSet(LS_CFG, CFG); }
+      return t.trim();
+    }
+    throw last || new Error('aucun modèle Gemini disponible');
+  }
 };
 
 /* ---------- IA de mise en forme (WebLLM) ---------- */
@@ -717,10 +800,22 @@ async function prepareAll() {
   $('prepBtn').disabled = true;
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
   if (!useWS()) { try { await ASR.load(); toast('Whisper est prêt.'); } catch (e) { toast('Whisper n’a pas pu se télécharger : ' + e.message, 7000); } if (!recording()) ASR.dispose(); }
-  if (canFormat()) { try { await LLM.load(); await LLM.unload(); toast(useWS() ? 'L’IA de mise en forme est prête.' : 'Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
+  if (canFormat() && llmKey() !== 'gemini') { try { await LLM.load(); await LLM.unload(); toast(useWS() ? 'L’IA de mise en forme est prête.' : 'Les deux IA sont prêtes : Estrade fonctionne maintenant sans Internet.', 6000); } catch (e) { toast('L’IA de mise en forme n’a pas pu se charger : ' + (e.message || e), 8000); } }
   $('prepBtn').disabled = false; checkCache();
 }
 $('prepBtn').onclick = prepareAll;
+$('gSave').onclick = async () => {
+  const k = $('gKey').value.trim(), msg = $('gMsg');
+  if (!k) { msg.textContent = 'Collez d’abord la clé dans le champ.'; $('gKey').focus(); return; }
+  msg.textContent = 'Vérification…'; msg.className = 'shimmer';
+  try {
+    const names = await GEM.check(k);
+    lsSet(LS_GKEY, k); CFG.gmodel = GEM.pick(names); if (CFG.llm !== 'gemini' && CFG.llm !== 'auto') CFG.llm = 'gemini'; lsSet(LS_CFG, CFG);
+    $('gKey').value = ''; msg.className = ''; msg.textContent = 'Clé valide. La mise en forme utilisera ' + CFG.gmodel + '.';
+    S.err = null; checkCache(); renderSettings(); if (S.cur) renderMain();
+  } catch (e) { msg.className = ''; msg.textContent = 'La clé n’a pas fonctionné : ' + (e.message || e); }
+};
+$('gDel').onclick = () => { lsSet(LS_GKEY, ''); $('gMsg').textContent = 'Clé retirée de cet appareil.'; checkCache(); renderSettings(); };
 $('freeBtn').onclick = async () => {
   try {
     const w = await webllm(), keep = llmId();
@@ -772,6 +867,7 @@ function renderList() {
 function paraHTML(p, i, ro) {
   const tm = `<time>${hm(p.t)}</time>`;
   if (p.k === 's') return `<div class="para">${tm}<p data-i="${i}" ${ro ? '' : 'contenteditable="true" spellcheck="true"'}>${esc(p.x)}</p></div>`;
+  if (p.k === 'd') return `<div class="para dict">${tm}<div class="dict-l">Dictée</div><p data-i="${i}" ${ro ? '' : 'contenteditable="true" spellcheck="true"'}>${esc(p.x)}</p></div>`;
   if (p.k === 'p') return `<div class="mk mk-p" role="note">${tm}<span><svg width="12" height="12"><use href="#i-pause"/></svg>Pause${p.r && p.r !== 'mise en pause' ? ' · ' + esc(p.r) : ''}</span></div>`;
   if (p.k === 'r') return `<div class="mk mk-r" role="note">${tm}<span>Reprise</span></div>`;
   if (p.k === 'n') return `<div class="mk mk-n" role="note">${tm}<span>À noter : la suite est dictée</span></div>`;
@@ -795,7 +891,9 @@ function renderBody() {
     drawAiHead(); drawStream(); return;
   }
   if (!c.doc) {
-    b.innerHTML = `<div class="blank"><div class="row">${hasSpeech(c) ? '<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>Mettre en forme maintenant</button>' : ''}<button class="btn" data-act="write">Écrire moi-même</button></div></div>`;
+    const er = S.err && S.err.id === c.id ? S.err : null, needKey = llmKey() === 'gemini' && !GEM.key() && !MOCK;
+    b.innerHTML = `<div class="blank">${er && er.msg ? `<div class="note warn"><b>La mise en forme n’a pas abouti.</b> ${esc(er.msg)}</div>` : ''}${needKey && hasSpeech(c) ? '<div class="note warn">Pour que l’IA rédige le cours, ajoutez une seule fois votre clé Gemini gratuite dans Réglages.</div>' : ''}
+      <div class="row">${hasSpeech(c) ? (needKey ? '<button class="btn pri" data-act="key">Ajouter la clé</button>' : `<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>${er ? 'Réessayer' : 'Mettre en forme maintenant'}</button>`) : ''}<button class="btn" data-act="write">Écrire moi-même</button></div></div>`;
     return;
   }
   const rm = c.removed && c.removed.length ? `<div class="note"><b>Écarté par l’IA :</b> ${c.removed.map(esc).join(' ; ')}</div>` : '';
@@ -818,7 +916,7 @@ function renderMain() {
   paintCover($('cover'), c);
   $('sheet').classList.toggle('is-doc', S.tab === 'c'); $('tabT').setAttribute('aria-selected', S.tab === 't'); $('tabC').setAttribute('aria-selected', S.tab === 'c');
   const ready = (useWS() || AI.asr.cached) && (AI.llm.cached || !canFormat());
-  $('banner').innerHTML = c.demo ? `<div class="banner"><span><b>Exemple.</b> Vos cours apparaîtront à sa place. ${ready ? '' : 'Pensez à télécharger les IA une fois, chez vous, avant le premier cours.'}</span><span class="row">${ready ? '' : '<button class="btn sm" data-act="prep">Télécharger les IA</button>'}<button class="btn sm pri" data-act="new">Créer mon premier cours</button></span></div>` : '';
+  $('banner').innerHTML = c.demo ? `<div class="banner"><span><b>Exemple.</b> Vos cours apparaîtront à sa place. ${ready ? '' : llmKey() === 'gemini' ? 'Pour la mise en forme, ajoutez une fois votre clé Gemini gratuite.' : 'Pensez à télécharger les IA une fois, chez vous, avant le premier cours.'}</span><span class="row">${ready ? '' : llmKey() === 'gemini' ? '<button class="btn sm" data-act="key">Ajouter la clé</button>' : '<button class="btn sm" data-act="prep">Télécharger les IA</button>'}<button class="btn sm pri" data-act="new">Créer mon premier cours</button></span></div>` : '';
   $('mDel').hidden = $('mRegen').hidden = !!c.demo;
   renderBody(); drawDock();
 }
@@ -842,6 +940,7 @@ function drawLive() {
   const el = $('live'); if (!el) return;
   const show = !!S.partial && S.rec === S.cur && S.tab === 't';
   el.hidden = !show;
+  el.classList.toggle('dict', !!S.dictP);
   if (show) { el.firstChild.textContent = hm(Date.now()); el.lastChild.textContent = S.partial.trim(); stick(); }
 }
 function nearBottom() { const k = $('canvas'); return k.scrollHeight - k.scrollTop - k.clientHeight < 240; }
@@ -861,6 +960,12 @@ function addMark(c, m) {
 }
 function appendFinal(text) {
   const c = S.rec; if (!c || !text || !text.trim()) return;
+  const g = S.dictGrace && Date.now() < S.dictGrace.until ? S.dictGrace.p : null; S.dictGrace = null;
+  if (S.dictP || g) {
+    dictAppend(c, S.dictP || g, text);
+    if (g && !g.x.trim()) { const i = c.paras.indexOf(g); if (i >= 0) c.paras.splice(i, 1); }
+    S.partial = ''; drawLive(); touch(c); stick(); return;
+  }
   const now = Date.now(), last = c.paras[c.paras.length - 1], n = c.paras.length - 1;
   const ed = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.i : undefined;
   if (last && last.k === 's' && now - last.u < 25000 && last.x.length < 900 && String(n) !== ed) {
@@ -936,7 +1041,7 @@ const Pre = { busy: null };
 function preKey(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + t.length; }
 async function preformat() {
   const c = S.rec;
-  if (Pre.busy || !c || !CFG.pre || S.eng !== 'chrome' || !canFormat() || S.ai || document.hidden) return;
+  if (Pre.busy || !c || !CFG.pre || S.eng !== 'chrome' || !canFormat() || llmKey() === 'gemini' || S.ai || document.hidden) return;
   if (!(recording() || c.status === 'paused') || !(AI.llm.cached || AI.llm.state === 'ready')) return;
   const parts = chunks(c); if (parts.length < 2) return;
   c.pre = c.pre || {};
@@ -1017,7 +1122,7 @@ async function stopRec(intent, reason) {
   if (S.eng === 'chrome') { Lvl.stop(); await WS.stop(); }
   else { Mic.release(); if (AI.asr.state === 'ready' || AI.asr.state === 'loading') { try { await ASR.ready; } catch (e) {} await ASR.flush(); } }
   if (S.partial.trim()) appendFinal(S.partial);
-  S.partial = ''; S.lag = 0; drawLive();
+  S.partial = ''; S.lag = 0; S.dictGrace = null; endDict(c); drawLive();
   if (intent !== 'end') { addMark(c, { k: 'p', t: Date.now(), r: reason || 'mise en pause' }); c.status = 'paused'; }
   touch(c); lsSet(LS_MIRROR, null); setD('idle');
 }
@@ -1025,7 +1130,52 @@ function onAsrFail(msg) {
   if (recording() && S.eng === 'whisper') { const c = S.rec; bankTime(); Mic.release(); addMark(c, { k: 'p', t: Date.now(), r: 'la transcription s’est arrêtée' }); c.status = 'paused'; touch(c); setD('idle'); }
   toast('Whisper n’a pas pu démarrer (' + String(msg).slice(0, 90) + '). Vérifiez la connexion pour le premier téléchargement.', 8000);
 }
-function markNote() { if (S.dState !== 'listening' || !S.rec) return; addMark(S.rec, { k: 'n', t: Date.now() }); toast('Repère posé : la suite sera reprise comme dictée.'); }
+/* Dictée : tant que le bouton est enfoncé, les phrases vont dans un bloc « Dictée », sans les répétitions. */
+const normW = w => w.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}']/gu, '');
+function dedupeAppend(D, Sw) {
+  const nd = D.map(normW), ns = Sw.map(normW);
+  for (let i = 0; i < Sw.length;) {
+    if (!ns[i]) { if (D.length) D[D.length - 1] += Sw[i]; i++; continue; }
+    let best = 0, bj = -1;
+    for (let j = Math.max(0, nd.length - 80); j < nd.length; j++) {
+      let L = 0; while (i + L < ns.length && j + L < nd.length && ns[i + L] === nd[j + L]) L++;
+      if (L > best || (L === best && L && j + L === nd.length)) { best = L; bj = j; }
+    }
+    const atEnd = bj >= 0 && bj + best === nd.length;
+    if (best >= 4 || (best >= 2 && atEnd)) {
+      if (atEnd) for (let k = 1; k < best; k++) D[bj + k] = Sw[i + k];   // garde la version la plus récente (ponctuation)
+      i += best; continue;
+    }
+    D.push(Sw[i]); nd.push(ns[i]); i++;
+  }
+  return D;
+}
+function dictAppend(c, p, text) {
+  if (!p.x) text = text.trim().replace(/^(alors |donc |bon )?(vous )?(notez|écrivez|copiez|prenez en note|je vous dicte|on note)( bien| ça)?\s*[:,.]?\s*/i, '');
+  if (!text.trim()) return;
+  const w = dedupeAppend(p.x ? p.x.split(/\s+/) : [], text.trim().split(/\s+/));
+  let x = w.join(' ').trim(); x = x.charAt(0).toUpperCase() + x.slice(1);
+  p.x = x; p.u = Date.now();
+  if (viewing(c)) { const el = $('body').querySelector(`p[data-i="${c.paras.indexOf(p)}"]`); if (el) el.textContent = x; }
+}
+function toggleDict() {
+  if (S.dState !== 'listening' || !S.rec) return;
+  const c = S.rec;
+  if (S.dictP) {
+    if (S.partial.trim()) S.dictGrace = { p: S.dictP, until: Date.now() + 2500 };
+    endDict(c, !!S.dictGrace);
+  } else {
+    const p = { k: 'd', t: Date.now(), u: Date.now(), x: '', r: '' };
+    c.paras.push(p); S.dictP = p; insertPara(c, c.paras.length - 1); touch(c);
+  }
+  drawLive(); drawDock();
+}
+function endDict(c, keep) {
+  const p = S.dictP; S.dictP = null; if (!p) return;
+  if (!keep && !p.x.trim()) { const i = c.paras.indexOf(p); if (i >= 0) c.paras.splice(i, 1); if (viewing(c)) renderBody(); }
+  touch(c); drawDock();
+}
+const markNote = toggleDict;
 async function endCourse() {
   const c = recording() && S.rec ? S.rec : S.cur;
   if (!c || c.demo) return;
@@ -1040,7 +1190,7 @@ async function endCourse() {
 }
 
 /* ---------- Mise en forme : par parties, car les petits modèles lisent peu de texte à la fois ---------- */
-const line = p => p.k === 's' ? `[${hm(p.t)}] ${p.x}` : p.k === 'p' ? `[${hm(p.t)}] [PAUSE DE LA TRANSCRIPTION : ${p.r}]`
+const line = p => p.k === 's' ? `[${hm(p.t)}] ${p.x}` : p.k === 'd' ? `[${hm(p.t)}] [DICTÉE] ${p.x}` : p.k === 'p' ? `[${hm(p.t)}] [PAUSE DE LA TRANSCRIPTION : ${p.r}]`
   : p.k === 'r' ? `[${hm(p.t)}] [REPRISE]` : p.k === 'n' ? `[${hm(p.t)}] [À NOTER : repère posé par le professeur, la suite est dictée]` : '';
 function chunks(c, max = 4500) {
   const out = []; let cur = '';
@@ -1060,6 +1210,7 @@ function partPrompt(c, text, i, n, prev) {
 Écris la trace écrite de ${n !== 1 ? 'cette partie' : 'ce cours'}, telle que les élèves doivent l’avoir dans leur cahier.
 
 Règles :
+- Les passages marqués [DICTÉE] ont été dictés aux élèves : recopie-les mot pour mot, une seule fois.
 - Quand le professeur dit « notez », « écrivez », « copiez », « je vous dicte », ou après [À NOTER], ce qui suit est dicté : recopie-le fidèlement, en corrigeant seulement la ponctuation et les erreurs évidentes. N’écris pas la consigne elle-même (« notez », « je répète »).
 - Un passage dicté est souvent répété : ne l’écris qu’une seule fois.
 - Supprime ce qui n’a pas de rapport avec le cours (collègue, vie personnelle, discipline, appel, consignes matérielles, problèmes techniques).
@@ -1068,6 +1219,42 @@ Règles :
 - Format : sous-titres « ### » pour les parties du cours, listes « - », **gras** pour les mots à retenir. Pas d’introduction ni de conclusion.
 - Termine par une dernière ligne qui commence par « ÉCARTÉ : » suivie des passages supprimés, séparés par « ; », ou « rien ».
 ${prev ? `\nLa partie précédente se terminait ainsi : « ${prev} »\n` : ''}
+Transcription :
+<<<
+${text}
+>>>`;
+}
+function fullPrompt(c, text) {
+  return `Tu aides un professeur de lycée. Voici la transcription automatique d’un cours oral${ctxOf(c)}. Elle contient des erreurs de reconnaissance vocale, des répétitions et des passages sans rapport avec le cours.
+
+Rédige le cours tel que les élèves doivent l’avoir dans leur cahier. Réponds en français, exactement dans ce format, et rien d’autre :
+
+# Titre court du cours
+
+## Trace écrite
+Le cours, organisé avec des sous-titres « ### ».
+
+## Résumé
+Un à trois courts paragraphes.
+
+## Notions clés
+- **Terme** : définition courte
+
+## Questions de révision
+1. Question
+
+## Écarté
+- Passage supprimé, résumé en quelques mots (ou « rien »)
+
+Règles :
+- Les passages marqués [DICTÉE] ont été dictés aux élèves : recopie-les mot pour mot, une seule fois, en corrigeant seulement la ponctuation, les majuscules et les erreurs de reconnaissance évidentes. N’en change pas le sens ni les mots.
+- Quand le professeur dit « notez », « écrivez », « copiez », « je vous dicte », ce qui suit est aussi dicté : même règle. N’écris pas la consigne elle-même (« notez », « je répète »).
+- Un passage dicté est souvent répété : ne l’écris qu’une seule fois.
+- Supprime ce qui n’a pas de rapport avec le cours (collègue, vie personnelle, discipline, appel, consignes matérielles, problèmes techniques) et liste-le dans « Écarté ».
+- Les explications utiles (exemples, précisions) sont rédigées brièvement.
+- N’invente rien. Si une pause coupe une idée, écris « (passage incomplet) ».
+- Listes « - », **gras** pour les mots à retenir. 4 à 8 notions et 3 à 5 questions, toutes tirées du cours.
+
 Transcription :
 <<<
 ${text}
@@ -1116,11 +1303,24 @@ async function generate(c) {
   if (S.ai) { toast('Une mise en forme est déjà en cours.'); return; }
   if (recording()) { toast('Terminez d’abord l’enregistrement.'); return; }
   if (!canFormat() && !MOCK) { toast('La mise en forme n’est pas disponible dans ce navigateur. Utilisez Chrome à jour, ou écrivez le cours vous-même.', 8000); return; }
+  S.err = null;
+  const online = llmKey() === 'gemini';
+  if (online && !GEM.key() && !MOCK) { S.err = { id: c.id, key: true }; if (S.cur === c) { S.tab = 'c'; renderMain(); } return; }
   ASR.dispose();                   // libère la mémoire pour l'IA de mise en forme
   S.ai = { id: c.id, text: '', phase: 'Rédaction du cours' };
   if (S.cur === c) { S.tab = 'c'; renderMain(); }
   drawDock();
   try {
+    if (online) {
+      const text = c.paras.map(line).filter(Boolean).join('\n').slice(-600000);
+      const out = await GEM.run(fullPrompt(c, text), x => { S.ai.text = x.replace(/^\s*#\s.*$/m, ''); if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (S.cur && S.cur.id === c.id && S.tab === 'c') drawStream(); }); });
+      const full = md(out);
+      if (!full.html.trim()) throw new Error('réponse vide');
+      c.doc = full.html; c.removed = [...new Set(full.removed)].slice(0, 20); c.pre = null;
+      if (full.title && c.titleAuto) { c.title = full.title.slice(0, 120); c.titleAuto = false; }
+      touch(c); S.ai = null; renderList(); if (S.cur === c) renderMain(); else drawDock();
+      toast('Le cours est rédigé. Vous pouvez le modifier directement.'); return;
+    }
     if (Pre.busy) { setPhase('Rédaction du cours'); await Pre.busy; }
     await LLM.load();
     const parts = chunks(c), traces = [], removed = [];
@@ -1144,6 +1344,7 @@ async function generate(c) {
     touch(c); toast('Le cours est mis en forme. Vous pouvez le modifier directement.');
   } catch (e) {
     const msg = String(e && e.message || e);
+    S.err = { id: c.id, msg };
     toast(/memory|OOM|device lost/i.test(msg) ? 'Pas assez de mémoire graphique. Choisissez un modèle plus léger dans Réglages.' : 'La mise en forme a échoué (' + msg.slice(0, 100) + '). La transcription est intacte.', 9000);
   }
   S.ai = null; renderList(); if (S.cur === c) renderMain(); else drawDock();
@@ -1205,7 +1406,7 @@ function drawDock() {
   if (S.dState === 'starting') sub.textContent = 'Ouverture du micro';
   else if (S.dState === 'listening') {
     sub.className = 'live';
-    sub.textContent = S.eng === 'chrome' ? (WS.offline ? 'Connexion perdue · reprise automatique dès le retour d’Internet' : 'En direct · Espace pour mettre en pause') : AI.asr.state === 'loading' ? `Enregistre · Whisper se télécharge ${pct(AI.asr.p)}` : AI.asr.state === 'ready' ? 'En direct · Espace pour mettre en pause' : 'Enregistre · préparation de Whisper…';
+    sub.textContent = S.dictP ? 'Dictée · noté mot pour mot · N pour terminer' : S.eng === 'chrome' ? (WS.offline ? 'Connexion perdue · reprise automatique dès le retour d’Internet' : 'En direct · Espace pour mettre en pause') : AI.asr.state === 'loading' ? `Enregistre · Whisper se télécharge ${pct(AI.asr.p)}` : AI.asr.state === 'ready' ? 'En direct · Espace pour mettre en pause' : 'Enregistre · préparation de Whisper…';
   }
   else if (S.dState === 'finishing') sub.textContent = 'Derniers mots';
   else if (S.ai) sub.textContent = 'Rédaction du cours';
@@ -1216,7 +1417,7 @@ function drawDock() {
   const r = $('recBtn'); r.setAttribute('aria-pressed', recording());
   r.setAttribute('aria-label', recording() ? 'Mettre en pause (Espace)' : target.status === 'paused' ? 'Reprendre (Espace)' : 'Démarrer l’enregistrement (Espace)');
   r.disabled = S.dState === 'finishing' || !!S.ai;
-  $('markBtn').disabled = S.dState !== 'listening';
+  $('markBtn').disabled = S.dState !== 'listening'; $('markBtn').setAttribute('aria-pressed', !!S.dictP);
   const endOff = !!S.ai || target.demo || S.dState === 'finishing' || (!busy && (!hasSpeech(target) || target.status === 'done'));
   $('endBtn').disabled = $('endBtn2').disabled = endOff;
   meterColors(); if (!recording()) { lv.fill(0); meter(0); }
@@ -1228,7 +1429,7 @@ setInterval(() => { if (recording()) drawClock(); }, 1000);
 /* ---------- Exports ---------- */
 function plainTranscript(c) {
   return `${c.title}\n${[c.subject, c.klass, longDate(c.createdAt)].filter(Boolean).join(' · ')}\n\n` +
-    c.paras.map(p => p.k === 's' ? `[${hm(p.t)}] ${p.x}` : p.k === 'p' ? `[${hm(p.t)}] — Pause${p.r && p.r !== 'mise en pause' ? ' · ' + p.r : ''} —` : p.k === 'r' ? `[${hm(p.t)}] — Reprise —` : p.k === 'n' ? `[${hm(p.t)}] — À noter —` : `[${hm(p.t)}] — Fin —`).join('\n\n');
+    c.paras.map(p => p.k === 's' ? `[${hm(p.t)}] ${p.x}` : p.k === 'd' ? `[${hm(p.t)}] Dictée : ${p.x}` : p.k === 'p' ? `[${hm(p.t)}] — Pause${p.r && p.r !== 'mise en pause' ? ' · ' + p.r : ''} —` : p.k === 'r' ? `[${hm(p.t)}] — Reprise —` : p.k === 'n' ? `[${hm(p.t)}] — À noter —` : `[${hm(p.t)}] — Fin —`).join('\n\n');
 }
 function docRoot(c) { const t = document.createElement('div'); t.innerHTML = clean(c.doc); const h = document.createElement('h1'); h.textContent = c.title; t.prepend(h); return t; }
 function docToMd(root) {
@@ -1316,7 +1517,7 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_TH
 document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); });
 
 $('list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const c = b.dataset.id === 'demo' ? DEMO : S.courses.find(x => x.id === b.dataset.id); if (c) select(c); });
-$('newBtn').onclick = () => { if (S.cur && !S.cur.demo && isEmpty(S.cur)) { select(S.cur, 't'); $('title').focus(); return; } newCourse(true); $('title').select(); };
+$('newBtn').onclick = e => { e.currentTarget.blur(); if (S.cur && !S.cur.demo && isEmpty(S.cur)) { select(S.cur, 't'); return; } newCourse(true); };
 $('q').addEventListener('input', renderList);
 $('menuBtn').onclick = openSide; $('scrim').onclick = closeSide;
 $('tabT').onclick = () => setTab('t'); $('tabC').onclick = () => setTab('c');
@@ -1339,6 +1540,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-act]
   if (act === 'rec') toggleRec();
   else if (act === 'new') newCourse(true);
   else if (act === 'gen') generate(S.cur);
+  else if (act === 'key') { $('setBtn').click(); setTimeout(() => { $('gKey').scrollIntoView({ block: 'center' }); $('gKey').focus(); }, 60); }
   else if (act === 'prep') { $('setBtn').click(); prepareAll(); }
   else if (act === 'write') { let c = S.cur; if (c.demo) c = newCourse(false); c.doc = '<p><br></p>'; touch(c); select(c, 'c'); placeCaret($('doc')); }
 });
@@ -1390,6 +1592,11 @@ function mockWS() {
   const r = { start() { setTimeout(() => this.onaudiostart && this.onaudiostart(), 30); this._t = setInterval(() => { n++; const fin = n % 6 === 0; const res = [{ transcript: fin ? 'Voici une phrase de test dictée au micro.' : 'Voici une phrase'.slice(0, 5 + n % 12) }]; res.isFinal = fin; this.onresult && this.onresult({ resultIndex: 0, results: [res] }); }, 300); },
     stop() { clearInterval(this._t); setTimeout(() => this.onend && this.onend(), 20); } };
   return r;
+}
+async function mockGemini(onText) {
+  const t = '# Cours de test\n\n## Trace écrite\n### 1. Première partie\nTexte **important** du cours.\n- point un\n- point deux\n\n## Résumé\nRésumé court.\n\n## Notions clés\n- **Terme** : définition\n\n## Questions de révision\n1. Une question ?\n\n## Écarté\n- discussion sur la photocopieuse';
+  for (let i = 16; i <= t.length + 16; i += 16) { await new Promise(r => setTimeout(r, 15)); onText(t.slice(0, i)); }
+  return t;
 }
 function mockLLM() {
   return { unload: async () => {}, chat: { completions: { create: async ({ messages }) => {
