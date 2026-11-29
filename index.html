@@ -75,7 +75,8 @@ svg{flex:none}
 .cover b.rec{background:var(--rec);animation:pulse 1.4s ease-in-out infinite}
 .cover b.paused{background:var(--side);box-shadow:inset 0 0 0 2px var(--rec)}
 .empty-list{padding:20px 10px;color:var(--muted);font-size:13.5px}
-.foot{border-top:1px solid var(--line);margin-top:6px;padding:10px 4px 2px;display:flex;flex-direction:column;gap:8px}
+.foot{border-top:1px solid var(--line);margin-top:6px;padding:8px 0 2px;display:flex;flex-direction:column;gap:8px}
+.foot .nav-btn{font-weight:400;color:var(--ink)}
 .foot-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--faint);padding:0 4px}
 .foot-h button{font-size:12.5px;font-weight:500;color:var(--muted);padding:4px 8px;border-radius:7px}
 .foot-h button:hover{background:var(--hover);color:var(--ink)}
@@ -85,16 +86,16 @@ svg{flex:none}
 .svc b{color:var(--ink);font-weight:500}
 .svc .txt{flex:1}
 .prog{display:none!important}
-.theme{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--hover)}
-.theme button{flex:1;height:28px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.theme{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:10px;background:var(--hover)}
+.theme button{display:grid;place-items:center;line-height:1;height:30px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--muted)}
 .theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 /* Zone principale */
 .main{grid-area:main;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--canvas);position:relative}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:10px 16px;min-height:60px}
 .top-l{display:flex;align-items:center;gap:6px}
-.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--hover)}
-.seg button{min-width:118px;height:32px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--hover)}
+.seg button{display:grid;place-items:center;line-height:1;min-width:118px;height:32px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
 .seg button[aria-selected=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .acts{justify-self:end;display:flex;align-items:center;gap:2px}
 .save{font-size:12.5px;color:var(--muted);padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -202,13 +203,9 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .rec[aria-pressed=true] .i-mic{display:none}
 .rec[aria-pressed=true] .i-pause{display:block}
 .rec[aria-pressed=true]::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rec);opacity:.35;animation:ring 2.2s ease-in-out infinite}
-.wave{display:flex;align-items:center;gap:8px;width:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.vu{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;height:18px;overflow:hidden;contain:strict}
-.vu i{flex:none;width:3px;height:18px;border-radius:2px;background:var(--line);transform:scaleY(.18);transition:transform .3s ease;will-change:transform}
-.on .vu i{background:var(--ink)}
-.on.speaking .vu i{animation:vu var(--d) ease-in-out var(--dl) infinite alternate}
-@keyframes vu{from{transform:scaleY(.18)}to{transform:scaleY(var(--h))}}
-@media (prefers-reduced-motion:reduce){.on.speaking .vu i{animation:none;transform:scaleY(.5)}}
+.wave{display:grid;grid-template-columns:1fr 200px 1fr;align-items:center;gap:12px;width:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#clock{justify-self:end}#lag{justify-self:start}
+.vu{display:block;width:200px;height:22px}
 .right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--pri);color:var(--on-pri);padding:11px 18px;border-radius:12px;font-size:14px;max-width:min(560px,calc(100% - 32px));transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -279,7 +276,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
@@ -300,9 +297,9 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
     <label class="search"><svg width="19" height="19"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un cours"></label>
     <nav class="list" id="list"></nav>
     <div class="foot">
-      <div class="foot-h">IA sur cet appareil<button id="setBtn">Réglages</button></div>
-      <div class="svc" id="svcA"><i></i><div class="txt"><b>Transcription</b><br><span>…</span><div class="prog" hidden><i></i></div></div></div>
-      <div class="svc" id="svcL"><i></i><div class="txt"><b>Mise en forme</b><br><span>…</span><div class="prog" hidden><i></i></div></div></div>
+      <button class="nav-btn" id="setBtn"><svg width="19" height="19"><use href="#i-gear"/></svg>Réglages</button>
+      <div class="svc" hidden id="svcA"><i></i><div class="txt"><b>Transcription</b><br><span>…</span><div class="prog" hidden><i></i></div></div></div>
+      <div class="svc" hidden id="svcL"><i></i><div class="txt"><b>Mise en forme</b><br><span>…</span><div class="prog" hidden><i></i></div></div></div>
       <div class="theme" role="group" aria-label="Apparence"><button data-theme="auto">Auto</button><button data-theme="light">Clair</button><button data-theme="dark">Sombre</button></div>
     </div>
   </aside>
@@ -383,7 +380,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
         </button>
         <button class="ctl" id="endBtn" title="Terminer le cours et lancer la mise en forme" aria-label="Terminer le cours" disabled><svg width="20" height="20"><use href="#i-stop"/></svg></button>
       </div>
-      <div class="wave"><span id="clock">0:00</span><span class="vu" id="vu" aria-hidden="true"></span><span id="lag"></span></div>
+      <div class="wave"><span id="clock">0:00</span><canvas class="vu" id="vu" aria-hidden="true"></canvas><span id="lag"></span></div>
     </div>
     <div class="right"><button class="btn pri" id="endBtn2" disabled>Terminer le cours</button></div>
   </footer>
@@ -786,10 +783,7 @@ function renderBody() {
   if (S.tab === 't') {
     b.className = 'tx';
     if (!c.paras.length && !(S.rec === c && recording())) {
-      b.innerHTML = `<div class="blank"><h2>Prêt quand vous l’êtes.</h2>
-        <p>Vos paroles s’écrivent ici pendant que vous parlez. Tout se passe dans ce navigateur : rien n’est envoyé sur Internet.</p>
-        <div class="keys"><kbd>Espace</kbd><span>démarrer ou mettre en pause</span><kbd>N</kbd><span>signaler que la suite est à noter (l’IA la reprendra mot pour mot)</span><kbd>■</kbd><span>terminer le cours et lancer la mise en forme</span></div>
-        <div class="row"><button class="btn red" data-act="rec"><svg width="18" height="18"><use href="#i-mic"/></svg>Démarrer l’enregistrement</button><button class="btn" data-act="write">Écrire sans enregistrer</button></div></div>`;
+      b.innerHTML = `<div class="blank"><div class="row"><button class="btn red" data-act="rec"><svg width="18" height="18"><use href="#i-mic"/></svg>Démarrer l’enregistrement</button><button class="btn" data-act="write">Écrire sans enregistrer</button></div></div>`;
       return;
     }
     b.innerHTML = c.paras.map((p, i) => paraHTML(p, i, c.demo)).join('') + '<div class="para live" id="live" hidden><time></time><p></p></div>';
@@ -801,9 +795,7 @@ function renderBody() {
     drawAiHead(); drawStream(); return;
   }
   if (!c.doc) {
-    b.innerHTML = `<div class="blank"><h2>Le cours mis en forme arrivera ici.</h2>
-      <p>À la fin de l’enregistrement, l’IA rédige la trace écrite à partir de la transcription : elle garde ce que vous avez dicté, retire les répétitions et ce qui n’a rien à voir avec le cours, puis ajoute un résumé, les notions clés et des questions de révision.</p>
-      <div class="row">${hasSpeech(c) ? '<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>Mettre en forme maintenant</button>' : ''}<button class="btn" data-act="write">Écrire moi-même</button></div></div>`;
+    b.innerHTML = `<div class="blank"><div class="row">${hasSpeech(c) ? '<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>Mettre en forme maintenant</button>' : ''}<button class="btn" data-act="write">Écrire moi-même</button></div></div>`;
     return;
   }
   const rm = c.removed && c.removed.length ? `<div class="note"><b>Écarté par l’IA :</b> ${c.removed.map(esc).join(' ; ')}</div>` : '';
@@ -895,8 +887,7 @@ const WS = {
       const refuse = code => { if (!opened) { opened = true; this.on = false; ko({ code }); } };
       r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
       r.onaudiostart = open;
-      r.onspeechstart = () => pulse(1500);
-      r.onresult = e => {
+            r.onresult = e => {
         if (this.offline) { this.offline = false; if (S.rec) addMark(S.rec, { k: 'r', t: Date.now() }); refreshAI(); drawDock(); toast('Connexion revenue : la transcription reprend.'); }
         let interim = '';
         for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -1005,7 +996,7 @@ async function toggleRec() {
   S.eng = useWS() ? 'chrome' : 'whisper';
   setD('starting');
   let micP;
-  if (S.eng === 'chrome') { ASR.dispose(); micP = WS.start(); }
+  if (S.eng === 'chrome') { ASR.dispose(); micP = WS.start().then(() => { if (recording() || S.dState === 'starting') Lvl.start(); }); }
   else { micP = Mic.start(); LLM.unload(); ASR.reset(); ASR.load().catch(() => {}); }   // libère la mémoire pour Whisper
   try { await micP; }
   catch (e) {
@@ -1023,7 +1014,7 @@ function bankTime() { const c = S.rec; if (c && S.listenAt) { c.dur = (c.dur || 
 async function stopRec(intent, reason) {
   const c = S.rec; if (!c) return;
   bankTime(); setD('finishing');
-  if (S.eng === 'chrome') await WS.stop();
+  if (S.eng === 'chrome') { Lvl.stop(); await WS.stop(); }
   else { Mic.release(); if (AI.asr.state === 'ready' || AI.asr.state === 'loading') { try { await ASR.ready; } catch (e) {} await ASR.flush(); } }
   if (S.partial.trim()) appendFinal(S.partial);
   S.partial = ''; S.lag = 0; drawLive();
@@ -1159,13 +1150,51 @@ async function generate(c) {
 }
 
 /* ---------- Lecteur ---------- */
-// Indicateur de voix : purement décoratif, animé par le navigateur (CSS) ; le script ne fait que l'allumer ou l'éteindre.
-$('vu').innerHTML = Array.from({ length: 28 }, (_, i) => { const h = .35 + .65 * Math.abs(Math.sin(i * 1.7 + 1)), d = .45 + .4 * Math.abs(Math.cos(i * 2.3)); return `<i style="--h:${h.toFixed(2)};--d:${d.toFixed(2)}s;--dl:-${(i * .13 % 1).toFixed(2)}s"></i>`; }).join('');
-let spk = false, spkT = 0;
-function speaking(on) { if (on === spk) return; spk = on; $('dock').classList.toggle('speaking', on); }
-function pulse(ms = 900) { speaking(true); clearTimeout(spkT); spkT = setTimeout(() => speaking(false), ms); }
-function meter(rms) { if (rms > 0.02) pulse(500); }
-function meterColors() {}
+// Niveau du micro : vraie mesure, 20 fois par seconde, dessinée sur un canvas (aucun recalcul de mise en page).
+const NB = 34, lv = new Float32Array(NB), cv = $('vu'), cx = cv.getContext('2d');
+let mRaf = 0, mCol = ['#0d0d0d', '#ccc'];
+function meterColors() { const cs = getComputedStyle(document.documentElement); mCol = [cs.getPropertyValue('--ink').trim() || mCol[0], cs.getPropertyValue('--faint').trim() || mCol[1]]; }
+function meter(rms) { lv.copyWithin(0, 1); lv[NB - 1] = Math.min(1, Math.pow(rms * 9, .6)); if (!mRaf && !document.hidden) mRaf = requestAnimationFrame(drawMeter); }
+new ResizeObserver(([e]) => { const r = devicePixelRatio || 1, b = e.contentRect; cv.width = Math.round(b.width * r); cv.height = Math.round(b.height * r); drawMeter(); }).observe(cv);
+function drawMeter() {
+  mRaf = 0;
+  const r = devicePixelRatio || 1, w = cv.width, h = cv.height;
+  if (!w || !h) return;
+  cx.clearRect(0, 0, w, h);
+  const on = S.dState === 'listening', step = w / NB, bw = Math.max(2 * r, step * .5), min = bw;
+  cx.fillStyle = on ? mCol[0] : mCol[1];
+  cx.beginPath();
+  for (let i = 0; i < NB; i++) {
+    const bh = Math.max(min, lv[i] * h), x = i * step + (step - bw) / 2, y = (h - bh) / 2;
+    cx.roundRect ? cx.roundRect(x, y, bw, bh, bw / 2) : cx.rect(x, y, bw, bh);
+  }
+  cx.fill();
+}
+// Avec la transcription de Chrome, le site écoute aussi le micro, uniquement pour afficher le niveau.
+const Lvl = {
+  ctx: null, stream: null, an: null, buf: null, raf: 0, last: 0,
+  async start() {
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      this.an = this.ctx.createAnalyser(); this.an.fftSize = 1024; this.buf = new Float32Array(this.an.fftSize);
+      this.ctx.createMediaStreamSource(this.stream).connect(this.an);
+      this.raf = setInterval(() => {
+        if (!this.an || document.hidden) return;
+        this.an.getFloatTimeDomainData(this.buf);
+        let e = 0; for (let i = 0; i < this.buf.length; i += 2) e += this.buf[i] * this.buf[i];
+        meter(Math.sqrt(e / (this.buf.length / 2)));
+      }, 60);
+    } catch (e) { this.stop(); }
+  },
+  stop() {
+    clearInterval(this.raf); this.an = null;
+    if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+    if (this.ctx) this.ctx.close().catch(() => {});
+    this.stream = this.ctx = null;
+  }
+};
+function pulse() {}
 function drawLag() { $('lag').textContent = recording() && S.lag > 4 ? 'retard ' + Math.round(S.lag) + ' s' : ''; }
 function drawDock() {
   const busy = recording() || S.dState === 'finishing';
@@ -1190,7 +1219,7 @@ function drawDock() {
   $('markBtn').disabled = S.dState !== 'listening';
   const endOff = !!S.ai || target.demo || S.dState === 'finishing' || (!busy && (!hasSpeech(target) || target.status === 'done'));
   $('endBtn').disabled = $('endBtn2').disabled = endOff;
-  if (!recording()) { clearTimeout(spkT); speaking(false); }
+  meterColors(); if (!recording()) { lv.fill(0); meter(0); }
   drawClock(); drawLag();
 }
 function drawClock() { const t = recording() && S.rec ? S.rec : S.cur; $('clock').textContent = clockFmt(elapsed(t)); }
@@ -1283,7 +1312,7 @@ function ask(title, text, yes, danger) {
 function openSide() { $('side').classList.add('open'); $('scrim').classList.add('open'); }
 function closeSide() { $('side').classList.remove('open'); $('scrim').classList.remove('open'); }
 function toggleMenu(v) { const m = $('menu'); m.hidden = v === undefined ? !m.hidden : !v; $('moreBtn').setAttribute('aria-expanded', !m.hidden); }
-function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); }
+function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_THEME, t); document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === t)); if (typeof meterColors === 'function') { meterColors(); drawMeter(); } }
 document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); });
 
 $('list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const c = b.dataset.id === 'demo' ? DEMO : S.courses.find(x => x.id === b.dataset.id); if (c) select(c); });
