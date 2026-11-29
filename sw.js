@@ -1,7 +1,7 @@
 // Estrade : garde la page et ses bibliothèques pour qu'elle s'ouvre même sans Internet.
 // Les modèles d'IA sont gardés à part par leurs bibliothèques (cache du navigateur).
-const CACHE = 'estrade-v1';
-const SHELL = ['./', './index.html'];
+const CACHE = 'estrade-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const LIBS = /^https:\/\/(cdn\.jsdelivr\.net|esm\.run)\//;
 
 self.addEventListener('install', e => {
