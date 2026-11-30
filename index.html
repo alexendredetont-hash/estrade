@@ -148,15 +148,9 @@ select.tb option{background:var(--elev);color:var(--ink)}
 .para p:focus{background:var(--active)}
 .live p{color:var(--muted)}
 .live p::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.17em;background:var(--ink);animation:caret 1s steps(2) infinite}
-.mk{position:relative;display:flex;align-items:center;gap:12px;margin:20px 0;font-size:13px;font-weight:500}
-.mk span{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:4px 12px;border-radius:14px;flex:0 1 auto}
-.mk::after{content:"";flex:1 0 24px;height:1px;background:var(--line)}
-.mk time{top:6px}
-.mk-p span{background:var(--hover);color:var(--muted)}
-.mk svg{opacity:.8}
-.mk-r span,.mk-e span{background:var(--hover);color:var(--muted)}
-.mk-n span{background:var(--active);color:var(--ink)}
-.mk-n::after{display:none}
+.mk{margin:22px 0;font-size:13px;color:var(--faint);line-height:1.5}
+.mk-n{color:var(--muted);font-weight:500}
+.mk time{display:none}
 .blank{padding:4px 0 24px;max-width:540px}
 .blank h2{font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 10px}
 .blank p{margin:0 0 18px;color:var(--muted)}
@@ -890,6 +884,23 @@ function paraHTML(p, i, ro) {
   if (p.k === 'n') return `<div class="mk mk-n" role="note">${tm}<span>À noter : la suite est dictée</span></div>`;
   return `<div class="mk mk-e" role="note">${tm}<span>Fin de l’enregistrement</span></div>`;
 }
+function txHTML(c) {
+  // Regroupe les suites de pauses / reprises sans parole entre elles en une seule ligne discrète.
+  const out = [], P = c.paras, ro = c.demo, isM = p => p.k === 'p' || p.k === 'r' || p.k === 'e';
+  let seenSpeech = false;
+  for (let i = 0; i < P.length; i++) {
+    if (!isM(P[i])) { out.push(paraHTML(P[i], i, ro)); if (P[i].k === 's' || P[i].k === 'd') seenSpeech = true; continue; }
+    const run = []; while (i < P.length && isM(P[i])) run.push(P[i++]); i--;
+    const last = run[run.length - 1], first = run[0], tail = i === P.length - 1;
+    const why = run.map(m => m.k === 'p' && m.r && m.r !== 'mise en pause' ? m.r : '').filter(Boolean)[0];
+    let txt;
+    if (last.k === 'e') txt = 'Fin de l’enregistrement · ' + hm(last.t);
+    else if (last.k === 'p') txt = (tail ? 'En pause depuis ' : 'Pause à ') + hm(last.t) + (why ? ' · ' + esc(why) : '');
+    else { if (!seenSpeech && !why) continue; const a = hm(first.t), sameDay = new Date(first.t).toDateString() === new Date(last.t).toDateString(), z = sameDay ? hm(last.t) : new Date(last.t).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + ' à ' + hm(last.t); txt = (a === z ? 'Courte pause à ' + a : sameDay ? 'Pause de ' + a + ' à ' + z : 'Arrêt à ' + a + ', repris ' + z) + (why ? ' · ' + esc(why) : ''); }
+    out.push(`<div class="mk" role="note">${txt}</div>`);
+  }
+  return out.join('');
+}
 function renderBody() {
   const c = S.cur, b = $('body');
   $('fmt').hidden = true;
@@ -899,7 +910,7 @@ function renderBody() {
       b.innerHTML = `<div class="blank"><div class="row"><button class="btn red" data-act="rec"><svg width="18" height="18"><use href="#i-mic"/></svg>Démarrer l’enregistrement</button><button class="btn" data-act="write">Écrire sans enregistrer</button></div></div>`;
       return;
     }
-    b.innerHTML = c.paras.map((p, i) => paraHTML(p, i, c.demo)).join('') + '<div class="para live" id="live" hidden><time></time><p></p></div>';
+    b.innerHTML = txHTML(c) + '<div class="para live" id="live" hidden><time></time><p></p></div>';
     drawLive(); return;
   }
   b.className = '';
