@@ -457,7 +457,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS_MIRROR = 'estrade.mirror', LS_LAST = 'estrade.last', LS_THEME = 'estrade.theme', LS_CFG = 'estrade.cfg2', LS_LLMOK = 'estrade.llmok';
 const MOCK = new URLSearchParams(location.search).has('demo-ia');   // mode d'essai de l'interface, sans modèles
-const S = { courses: [], cur: null, tab: 't', dState: 'idle', rec: null, listenAt: 0, partial: '', ai: null, dirty: new Set(),
+const S = { courses: [], cur: null, tab: 'c', dState: 'idle', rec: null, listenAt: 0, partial: '', ai: null, dirty: new Set(),
   gpu: false, f16: false, lag: 0 };
 
 /* ---------- Utilitaires ---------- */
@@ -938,7 +938,7 @@ function renderMain() {
   renderBody(); drawDock();
 }
 function select(c, tab) {
-  S.cur = c; S.tab = tab || (c.doc && c.status === 'done' ? 'c' : 't');
+  S.cur = c; S.tab = tab || (S.rec === c && recording() ? 't' : 'c');
   renderList(); renderMain(); closeSide();
   if (!useWS() && !c.demo && c.status !== 'done' && AI.asr.cached && !S.ai) (window.requestIdleCallback || setTimeout)(() => { if (!S.ai) ASR.load().catch(() => {}); }, { timeout: 4000 });
   $('canvas').scrollTop = S.tab === 't' ? $('canvas').scrollHeight : 0;
@@ -948,7 +948,7 @@ function newCourse(open = true) {
   const c = { id: uid(), title: 'Cours du ' + shortDate(now), titleAuto: true, subject: last.subject || '', klass: last.klass || '', createdAt: now, updatedAt: now,
     status: 'draft', dur: 0, paras: [], doc: '', removed: [] };
   S.courses.unshift(c);
-  if (open) select(c, 't');
+  if (open) select(c, 'c');
   return c;
 }
 
@@ -1535,7 +1535,7 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; lsSet(LS_TH
 document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); });
 
 $('list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; const c = b.dataset.id === 'demo' ? DEMO : S.courses.find(x => x.id === b.dataset.id); if (c) select(c); });
-$('newBtn').onclick = e => { e.currentTarget.blur(); if (S.cur && !S.cur.demo && isEmpty(S.cur)) { select(S.cur, 't'); return; } newCourse(true); };
+$('newBtn').onclick = e => { e.currentTarget.blur(); if (S.cur && !S.cur.demo && isEmpty(S.cur)) { select(S.cur, 'c'); return; } newCourse(true); };
 $('q').addEventListener('input', renderList);
 $('menuBtn').onclick = openSide; $('scrim').onclick = closeSide;
 $('tabT').onclick = () => setTab('t'); $('tabC').onclick = () => setTab('c');
