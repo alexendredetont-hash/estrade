@@ -92,7 +92,7 @@ svg{flex:none}
 .theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 /* Zone principale */
-.main{grid-area:main;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--canvas);position:relative}
+.main{grid-area:main;display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;background:var(--canvas);position:relative}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 16px;min-height:64px;position:relative;z-index:6;background:var(--bg);transition:box-shadow .2s}
 .top.scrolled{box-shadow:0 1px 0 var(--line)}
 .main.doc-mode .top{background:var(--desk)}
@@ -120,7 +120,11 @@ select.tb option{background:var(--elev);color:var(--ink)}
 /* Feuille */
 .canvas{overflow-y:auto;padding:28px 24px 64px}
 .main.doc-mode{background:var(--desk)}
-.fmt{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:2px;width:fit-content;max-width:100%;margin:0 auto 12px;padding:4px;background:var(--elev);border-radius:999px;box-shadow:var(--menu-shadow)}
+.fmt{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none;background:var(--bg)}
+.fmt::-webkit-scrollbar{display:none}
+.main.doc-mode .fmt{background:var(--desk)}
+.fmt .tb{flex:none;transition:background .15s,color .15s}
+.fmt[hidden]{display:none}
 .fmt .tb{height:32px;font-size:13.5px;padding:0 11px}
 .fmt .tb.sq{width:32px;padding:0}
 .fmt .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
@@ -204,17 +208,27 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .dict-l{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .ctl:hover{color:var(--ink)}
 .ctl:disabled{opacity:.3;cursor:default}
-.rec{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:150px;height:46px;padding:0 22px 0 18px;border-radius:999px;background:var(--rec);color:#fff;font-size:15px;font-weight:600;transition:transform .12s,background .15s}
-.rec-l{white-space:nowrap}
-.rec:hover{transform:scale(1.03)}
-.rec:active{transform:scale(.95)}
-.rec:disabled{background:var(--faint);transform:none;cursor:default}
+.rec{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--rec);color:#fff;border:2px solid var(--rec);transition:transform .12s,background .2s,color .2s}
+.rec-l{display:none}
+.rec:hover{transform:scale(1.05)}
+.rec:active{transform:scale(.94)}
+.rec:disabled{background:var(--faint);border-color:var(--faint);transform:none;cursor:default}
 .rec .i-pause{display:none}
-.rec[aria-pressed=true] .i-mic{display:none}
-.rec[aria-pressed=true] .i-pause{display:block}
-.rec[aria-pressed=true]::before{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--rec);opacity:.35;animation:ring 2.2s ease-in-out infinite}
-.wave{display:grid;grid-template-columns:1fr 200px 1fr;align-items:center;gap:12px;width:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-#clock{justify-self:end}#lag{justify-self:start}
+.rec[data-st=rec] .i-mic{display:none}
+.rec[data-st=rec] .i-pause{display:block}
+.rec[data-st=rec]::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--rec);opacity:.35;animation:ring 2.2s ease-in-out infinite}
+.rec[data-st=paused]{background:transparent;color:var(--rec)}
+.rec[data-st=paused]::after{content:"";position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:var(--rec);border:2px solid var(--bg)}
+.wave{display:flex;justify-content:center;width:100%}
+.now .txt .sub{display:block}
+.now .txt .sub>span{display:inline;overflow:visible}
+#clock{font-variant-numeric:tabular-nums}
+#clock::after{content:" · "}
+#lag:empty{display:none}
+#lag::after{content:" · "}
+.dock.on #clock{color:var(--ink);font-weight:600}
+.dock.paused #clock{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
 .vu{display:block;width:200px;height:22px}
 .right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--pri);color:var(--on-pri);padding:11px 18px;border-radius:12px;font-size:14px;max-width:min(560px,calc(100% - 32px));transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.2)}
@@ -240,6 +254,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .key-box input{flex:1;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
 .key-box input:focus{border-color:var(--ink)}
 .key-box small{display:block;margin-top:8px}
+.note.gen-n{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .note.warn{background:var(--hover);border-left:3px solid var(--ink)}
 .opt span{display:block;font-size:12.5px;color:var(--muted)}
 .opt.off{opacity:.45;pointer-events:none}
@@ -269,8 +284,8 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
   .tb .lbl{display:none}
   .tb{padding:0 10px}
   .canvas{padding:0 0 32px}
-  .fmt{border-radius:14px;margin:0 8px 10px;flex-wrap:nowrap;overflow-x:auto;width:auto}
-  .fmt .tb{flex:none}
+  .fmt{justify-content:flex-start;padding:0 8px 8px}
+  .main.doc-mode .fmt{background:var(--page)}
   .sheet{border-radius:0;box-shadow:none;padding:24px 18px 48px 60px}
   .sheet.is-doc{width:auto;min-height:0;padding:24px 20px 48px;box-shadow:none;background-image:none;border-radius:0}
   .main.doc-mode,.main.doc-mode .top{background:var(--page)}
@@ -283,8 +298,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
   .ctr{width:auto}
   .wave,.right{display:none}
   .ctr-row{gap:10px}
-  .rec{min-width:0;width:48px;height:48px;padding:0}
-  .rec-l{display:none}
+  .rec{width:48px;height:48px}
   .banner{border-radius:0;margin:0 0 8px}
   .banner .row{margin-left:0}
 }
@@ -378,9 +392,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
       </div>
     </header>
 
-    <div class="canvas" id="canvas">
-      <div id="banner"></div>
-      <div class="fmt" id="fmt" hidden role="toolbar" aria-label="Mise en forme">
+    <div class="fmt" id="fmt" hidden role="toolbar" aria-label="Mise en forme">
         <button class="tb" data-cmd="formatBlock" data-v="h2">Titre</button>
         <button class="tb" data-cmd="formatBlock" data-v="h3">Sous-titre</button>
         <button class="tb" data-cmd="formatBlock" data-v="p">Texte</button>
@@ -396,6 +408,8 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
         <button class="tb sq" data-cmd="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button>
         <button class="tb sq" data-cmd="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">↷</button>
       </div>
+    <div class="canvas" id="canvas">
+      <div id="banner"></div>
       <article class="sheet" id="sheet">
         <header class="head">
           <span class="cover lg" id="cover" aria-hidden="true"></span>
@@ -416,7 +430,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
   <footer class="dock" id="dock">
     <div class="now">
       <span class="cover" id="dCover" aria-hidden="true"></span>
-      <div class="txt"><b id="dTitle"></b><span id="dSub" aria-live="polite"></span></div>
+      <div class="txt"><b id="dTitle"></b><span class="sub"><span id="clock">0:00</span><span id="lag"></span><span id="dSub" aria-live="polite"></span></span></div>
     </div>
     <div class="ctr">
       <div class="ctr-row">
@@ -426,7 +440,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
         </button>
         <button class="ctl" id="endBtn" title="Terminer le cours et lancer la mise en forme" aria-label="Terminer le cours" disabled><svg width="20" height="20"><use href="#i-stop"/></svg></button>
       </div>
-      <div class="wave"><span id="clock">0:00</span><canvas class="vu" id="vu" aria-hidden="true"></canvas><span id="lag"></span></div>
+      <div class="wave"><canvas class="vu" id="vu" aria-hidden="true"></canvas></div>
     </div>
     <div class="right"><button class="btn pri" id="endBtn2" disabled>Terminer le cours</button></div>
   </footer>
@@ -940,10 +954,12 @@ function renderBody() {
     b.innerHTML = `<div class="ai" id="aiHead"></div><div class="doc" id="stream"></div>`;
     drawAiHead(); drawStream(); return;
   }
-  if (!c.doc) {
-    const er = S.err && S.err.id === c.id ? S.err : null, needKey = llmKey() === 'gemini' && !GEM.key() && !MOCK;
-    b.innerHTML = `<div class="blank">${er && er.msg ? `<div class="note warn"><b>La mise en forme n’a pas abouti.</b> ${esc(er.msg)}</div>` : ''}${needKey && hasSpeech(c) ? '<div class="note warn">Pour que l’IA rédige le cours, ajoutez une seule fois votre clé Gemini gratuite dans Réglages.</div>' : ''}
-      <div class="row">${hasSpeech(c) ? (needKey ? '<button class="btn pri" data-act="key">Ajouter la clé</button>' : `<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>${er ? 'Réessayer' : 'Mettre en forme maintenant'}</button>`) : ''}<button class="btn" data-act="write">Écrire moi-même</button></div></div>`;
+  if (!c.doc && !c.demo) {
+    const er = S.err && S.err.id === c.id ? S.err : null, needKey = llmKey() === 'gemini' && !GEM.key() && !MOCK, sp = hasSpeech(c);
+    const top = (er && er.msg ? `<div class="note warn"><b>La mise en forme n’a pas abouti.</b> ${esc(er.msg)}</div>` : '')
+      + (sp ? `<div class="note gen-n"><span>${needKey ? 'Pour que l’IA rédige le cours, ajoutez une seule fois votre clé Gemini gratuite.' : 'La transcription peut être mise en forme par l’IA.'}</span>${needKey ? '<button class="btn pri" data-act="key">Ajouter la clé</button>' : `<button class="btn pri" data-act="gen"><svg width="18" height="18"><use href="#i-spark"/></svg>${er ? 'Réessayer' : 'Mettre en forme'}</button>`}</div>` : '');
+    b.innerHTML = top + '<div class="doc" id="doc" contenteditable="true" spellcheck="true"><p><br></p></div>';
+    $('fmt').hidden = false;
     return;
   }
   const rm = c.removed && c.removed.length ? `<div class="note"><b>Écarté par l’IA :</b> ${c.removed.map(esc).join(' ; ')}</div>` : '';
@@ -1006,7 +1022,7 @@ function addMark(c, m) {
   const last = c.paras[c.paras.length - 1];
   if (m.k === 'p' && last && last.k === 'p') return;
   if (m.k === 'r' && (!last || last.k === 'r')) return;
-  c.paras.push({ u: m.t, x: '', r: '', ...m }); insertPara(c, c.paras.length - 1); touch(c);
+  c.paras.push({ u: m.t, x: '', r: '', ...m }); touch(c); if (viewing(c) && (m.k === 'p' || m.k === 'r' || m.k === 'e')) renderBody(); else insertPara(c, c.paras.length - 1);
 }
 function appendFinal(text) {
   const c = S.rec; if (!c || !text || !text.trim()) return;
@@ -1357,6 +1373,7 @@ async function generate(c) {
   const online = llmKey() === 'gemini';
   if (online && !GEM.key() && !MOCK) { S.err = { id: c.id, key: true }; if (S.cur === c) { S.tab = 'c'; renderMain(); } return; }
   ASR.dispose();                   // libère la mémoire pour l'IA de mise en forme
+  const mine = c.doc && c.doc.replace(/<[^>]+>/g, '').trim() ? clean(c.doc) : '';
   S.ai = { id: c.id, text: '', phase: 'Rédaction du cours' };
   if (S.cur === c) { S.tab = 'c'; renderMain(); }
   drawDock();
@@ -1366,7 +1383,7 @@ async function generate(c) {
       const out = await GEM.run(fullPrompt(c, text), x => { S.ai.text = x.replace(/^\s*#\s.*$/m, ''); if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (S.cur && S.cur.id === c.id && S.tab === 'c') drawStream(); }); });
       const full = md(out);
       if (!full.html.trim()) throw new Error('réponse vide');
-      c.doc = full.html; c.removed = [...new Set(full.removed)].slice(0, 20); c.pre = null;
+      c.doc = mine + full.html; c.removed = [...new Set(full.removed)].slice(0, 20); c.pre = null;
       if (full.title && c.titleAuto) { c.title = full.title.slice(0, 120); c.titleAuto = false; }
       touch(c); S.ai = null; renderList(); if (S.cur === c) renderMain(); else drawDock();
       toast('Le cours est rédigé. Vous pouvez le modifier directement.'); return;
@@ -1389,7 +1406,7 @@ async function generate(c) {
     const fin = await LLM.run(finalPrompt(c, trace), x => show(x.replace(/^\s*#\s.*$/m, '')), 900);
     const full = md('## Trace écrite\n' + traces.join('\n\n') + '\n\n' + fin);
     if (!full.html.trim()) throw new Error('réponse vide');
-    c.doc = full.html; c.removed = [...new Set(removed)].slice(0, 20); c.pre = null;
+    c.doc = mine + full.html; c.removed = [...new Set(removed)].slice(0, 20); c.pre = null;
     if (full.title && c.titleAuto) { c.title = full.title.slice(0, 120); c.titleAuto = false; }
     touch(c); toast('Le cours est mis en forme. Vous pouvez le modifier directement.');
   } catch (e) {
@@ -1461,13 +1478,13 @@ function drawDock() {
   else if (S.dState === 'finishing') sub.textContent = 'Derniers mots';
   else if (S.ai) sub.textContent = 'Rédaction du cours';
   else if (target.demo) sub.textContent = 'Exemple · Espace pour créer un cours';
-  else if (target.status === 'paused') { const p = [...target.paras].reverse().find(x => x.k === 'p'); sub.textContent = 'En pause' + (p && p.r && p.r !== 'mise en pause' ? ' · ' + p.r : '') + ' · « Reprendre » ou Espace'; }
+  else if (target.status === 'paused') { const p = [...target.paras].reverse().find(x => x.k === 'p'); sub.textContent = 'En pause' + (p && p.r && p.r !== 'mise en pause' ? ' · ' + p.r : '') + ' · touchez le micro pour reprendre'; }
   else sub.textContent = target.subject || (target.status === 'done' ? 'Cours terminé' : 'Prêt à enregistrer');
   $('dock').classList.toggle('on', S.dState === 'listening');
-  const r = $('recBtn'); r.setAttribute('aria-pressed', recording());
+  const r = $('recBtn'); r.setAttribute('aria-pressed', recording()); r.dataset.st = recording() || S.dState === 'starting' ? 'rec' : target.status === 'paused' && !target.demo ? 'paused' : 'idle'; $('dock').classList.toggle('paused', r.dataset.st === 'paused');
   r.setAttribute('aria-label', recording() ? 'Mettre en pause (Espace)' : target.status === 'paused' ? 'Reprendre (Espace)' : 'Démarrer l’enregistrement (Espace)');
   r.disabled = S.dState === 'finishing' || !!S.ai;
-  $('recL').textContent = S.dState === 'starting' ? 'Micro…' : recording() ? 'Pause' : target.status === 'paused' ? 'Reprendre' : 'Enregistrer';
+  r.title = recording() ? 'Mettre en pause' : target.status === 'paused' ? 'Reprendre l’enregistrement' : 'Enregistrer';
   $('markBtn').disabled = S.dState !== 'listening'; $('markBtn').setAttribute('aria-pressed', !!S.dictP);
   const endOff = !!S.ai || target.demo || S.dState === 'finishing' || (!busy && (!hasSpeech(target) || target.status === 'done'));
   $('endBtn').disabled = $('endBtn2').disabled = endOff;
@@ -1593,7 +1610,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-act]
   else if (act === 'gen') generate(S.cur);
   else if (act === 'key') { $('setBtn').click(); setTimeout(() => { $('gKey').scrollIntoView({ block: 'center' }); $('gKey').focus(); }, 60); }
   else if (act === 'prep') { $('setBtn').click(); prepareAll(); }
-  else if (act === 'write') { let c = S.cur; if (c.demo) c = newCourse(false); c.doc = '<p><br></p>'; touch(c); select(c, 'c'); placeCaret($('doc')); }
+  else if (act === 'write') { let c = S.cur; if (c.demo) c = newCourse(false); select(c, 'c'); placeCaret($('doc')); }
 });
 let listT;
 for (const key of ['title', 'subject', 'klass']) {
