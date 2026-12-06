@@ -601,6 +601,27 @@ async function flush() {
 function setSave(s) { $('save').textContent = { pending: 'Modifications…', ok: 'Enregistré sur cet appareil', err: 'Non enregistré' }[s] || ''; }
 const firstCourse = () => S.courses.filter(c => !isEmpty(c)).sort((a, b) => b.updatedAt - a.updatedAt)[0];
 
+/* ---------- Application Android : la reconnaissance vocale passe par Android ---------- */
+const NATIVE = window.EstradeAndroid || null;
+if (NATIVE && !window.SpeechRecognition && !window.webkitSpeechRecognition) {
+  class NativeSR {
+    constructor() { this.lang = 'fr-FR'; }
+    start() { NativeSR.cur = this; NATIVE.start(this.lang); }
+    stop() { NATIVE.stop(); }
+    abort() { NATIVE.stop(); }
+  }
+  window.__estradeSR = (type, a, b) => {
+    const r = NativeSR.cur; if (!r) return;
+    if (type === 'rms') { if (recording()) meter(Math.max(0, Math.min(1, (a + 2) / 12)) * .22); return; }
+    if (type === 'audiostart') r.onaudiostart && r.onaudiostart();
+    else if (type === 'result') { const res = [{ transcript: a }]; res.isFinal = !!b; r.onresult && r.onresult({ resultIndex: 0, results: [res] }); }
+    else if (type === 'error') r.onerror && r.onerror({ error: a });
+    else if (type === 'end') r.onend && r.onend();
+  };
+  window.SpeechRecognition = NativeSR;
+}
+if (NATIVE) window.print = () => NATIVE.print(document.title);
+
 /* ---------- Réglages des IA ---------- */
 const HAS_WS = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 const ASR_MODELS = {
@@ -1442,6 +1463,7 @@ function drawMeter() {
 const Lvl = {
   ctx: null, stream: null, an: null, buf: null, raf: 0, last: 0,
   async start() {
+    if (NATIVE && S.eng === 'chrome') return;   // le niveau sonore vient d’Android
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       this.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1509,6 +1531,11 @@ function docToMd(root) {
 }
 const fileName = (c, ext) => (c.title || 'cours').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) + ext;
 function download(name, data, type) {
+  if (NATIVE) {
+    const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' });
+    const fr = new FileReader(); fr.onload = () => { NATIVE.save(name, String(fr.result).split(',')[1] || '', b.type || 'application/octet-stream'); }; fr.readAsDataURL(b);
+    return;
+  }
   const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }));
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
