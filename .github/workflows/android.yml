@@ -26,6 +26,8 @@ jobs:
             keytool -genkeypair -keystore ~/ks/estrade.jks -alias estrade -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$(cat ~/ks/pass)" -keypass "$(cat ~/ks/pass)" -dname "CN=Estrade"
           fi
+      - name: Empreinte de la clé (publique, pour assetlinks.json)
+        run: echo "::notice::SHA256=$(keytool -list -v -keystore ~/ks/estrade.jks -storepass "$(cat ~/ks/pass)" -alias estrade | grep 'SHA256:' | awk '{print $2}')"
       - name: Construire l'APK
         working-directory: android
         run: |
