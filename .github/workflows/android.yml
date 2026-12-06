@@ -34,7 +34,8 @@ jobs:
         run: |
           set -o pipefail
           if ! gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log; then
-            grep -E "error|Error|FAILURE|What went wrong|Could not|failed" build.log | grep -v "^\s*at " | head -25 | while IFS= read -r l; do echo "::error::$l"; done
+            sed -n '/What went wrong/,/Try:/p' build.log | head -30 | while IFS= read -r l; do [ -n "$l" ] && echo "::error::$l"; done
+            grep -E "^e: |error:|ERROR:" build.log | head -15 | while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           fi
       - run: cp android/app/build/outputs/apk/release/app-release.apk estrade.apk
