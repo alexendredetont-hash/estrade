@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.alexendredetonthash.estrade'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.alexendredetonthash.estrade'
+        minSdk 21
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs {
+        release {
+            // La clé de signature est créée et gardée par GitHub Actions, jamais dans le dépôt.
+            storeFile file(System.getenv('KS_FILE') ?: '../estrade.jks')
+            storePassword System.getenv('KS_PASS')
+            keyAlias 'estrade'
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
