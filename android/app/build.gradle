@@ -12,10 +12,12 @@ android {
     signingConfigs {
         release {
             // La clé de signature est créée et gardée par GitHub Actions, jamais dans le dépôt.
-            storeFile file(System.getenv('KS_FILE') ?: '../estrade.jks')
-            storePassword System.getenv('KS_PASS')
+            def ks = new File(System.getProperty('user.home'), 'ks')
+            def pw = new File(ks, 'pass').exists() ? new File(ks, 'pass').text.trim() : 'android'
+            storeFile new File(ks, 'estrade.jks')
+            storePassword pw
             keyAlias 'estrade'
-            keyPassword System.getenv('KS_PASS')
+            keyPassword pw
         }
     }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }

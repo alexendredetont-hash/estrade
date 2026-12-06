@@ -26,9 +26,6 @@ jobs:
             keytool -genkeypair -keystore ~/ks/estrade.jks -alias estrade -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$(cat ~/ks/pass)" -keypass "$(cat ~/ks/pass)" -dname "CN=Estrade"
           fi
-          echo "KS_FILE=$HOME/ks/estrade.jks" >> "$GITHUB_ENV"
-          echo "::add-mask::$(cat ~/ks/pass)"
-          echo "KS_PASS=$(cat ~/ks/pass)" >> "$GITHUB_ENV"
       - name: Construire l'APK
         working-directory: android
         run: |
